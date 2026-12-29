@@ -1,0 +1,30 @@
+{
+  "projectId": "16844737047808616355",
+  "title": "Lele Music Player",
+  "deviceType": "DESKTOP",
+  "designSystem": {
+    "assetId": "assets/ee86ce2c6f3c42cfb2882e05a124013b",
+    "sourceScreen": "projects/16844737047808616355/screens/7796746961820436612"
+  },
+  "lastSyncTime": "2026-12-29T09:48:00+08:00",
+  "screens": {
+    "main-workspace": {
+      "id": "a998c12f1b7946afb413ce2f79e91799",
+      "sourceScreen": "projects/16844737047808616355/screens/a998c12f1b7946afb413ce2f79e91799",
+      "title": "Lele Pulse — Local Library & Search Drawer",
+      "width": 2560,
+      "height": 2048,
+      "htmlPath": ".stitch/designs/main-workspace.html",
+      "screenshotPath": ".stitch/designs/main-workspace.png"
+    },
+    "now-playing": {
+      "id": "52d6593ccc4d4d43acff9c015c1bc1c6",
+      "sourceScreen": "projects/16844737047808616355/screens/52d6593ccc4d4d43acff9c015c1bc1c6",
+      "title": "Lele Pulse — Now Playing & Synchronized Lyrics",
+      "width": 3320,
+      "height": 2048,
+      "htmlPath": ".stitch/designs/now-playing.html",
+      "screenshotPath": ".stitch/designs/now-playing.png"
+    }
+  }
+}

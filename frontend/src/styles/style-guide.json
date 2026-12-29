@@ -1,0 +1,101 @@
+{
+  "projectId": "16844737047808616355",
+  "designSystemAssetId": "assets/ee86ce2c6f3c42cfb2882e05a124013b",
+  "extractedFrom": ".stitch/designs/main-workspace.html",
+  "palettes": {
+    "mint": {
+      "label": "薄荷瓷白 × 珊瑚柿红",
+      "light": {
+        "canvas": "#F3FAF7",
+        "surface": "#FFFFFF",
+        "surfaceAlt": "#E6F4EE",
+        "ink": "#132A2E",
+        "muted": "#527075",
+        "primary": "#0EA58A",
+        "clash": "#FF5A36",
+        "highlight": "#F4C430",
+        "border": "rgba(19, 42, 46, 0.10)"
+      },
+      "dark": {
+        "canvas": "#0D1B1E",
+        "surface": "#15292E",
+        "surfaceAlt": "#1D373D",
+        "ink": "#ECF7F4",
+        "muted": "#8FB3B0",
+        "primary": "#2DD4BF",
+        "clash": "#FF6B4A",
+        "highlight": "#FACC15",
+        "border": "rgba(236, 247, 244, 0.12)"
+      }
+    },
+    "ultramarine": {
+      "label": "奶霜米白 × 群青青柠",
+      "light": {
+        "canvas": "#FAF8F0",
+        "surface": "#FFFFFF",
+        "surfaceAlt": "#EFF1E6",
+        "ink": "#141B34",
+        "muted": "#555F7A",
+        "primary": "#2552E8",
+        "clash": "#A8CE16",
+        "highlight": "#FF5E84",
+        "border": "rgba(20, 27, 52, 0.10)"
+      },
+      "dark": {
+        "canvas": "#101424",
+        "surface": "#192038",
+        "surfaceAlt": "#232C4A",
+        "ink": "#F2F4FF",
+        "muted": "#9AA5C7",
+        "primary": "#5C82FF",
+        "clash": "#D4F542",
+        "highlight": "#FF7A99",
+        "border": "rgba(242, 244, 255, 0.12)"
+      }
+    },
+    "seasalt": {
+      "label": "海盐冰蓝 × 蜜桃杏橙",
+      "light": {
+        "canvas": "#F2F7FB",
+        "surface": "#FFFFFF",
+        "surfaceAlt": "#E5EFF7",
+        "ink": "#172233",
+        "muted": "#536880",
+        "primary": "#0284C7",
+        "clash": "#FF6E40",
+        "highlight": "#10B981",
+        "border": "rgba(23, 34, 51, 0.10)"
+      },
+      "dark": {
+        "canvas": "#0F1824",
+        "surface": "#172436",
+        "surfaceAlt": "#21324A",
+        "ink": "#EEF6FC",
+        "muted": "#92ADC4",
+        "primary": "#38BDF8",
+        "clash": "#FF865E",
+        "highlight": "#34D399",
+        "border": "rgba(238, 246, 252, 0.12)"
+      }
+    }
+  },
+  "fontFamily": {
+    "display": ["Outfit", "Noto Sans SC", "sans-serif"],
+    "body": ["Plus Jakarta Sans", "Noto Sans SC", "sans-serif"],
+    "mono": ["JetBrains Mono", "monospace"]
+  },
+  "borderRadius": {
+    "card": "20px",
+    "control": "14px",
+    "pill": "9999px"
+  },
+  "spacing": {
+    "drawerWidth": "380px",
+    "sidebarWidth": "240px",
+    "dockHeight": "82px"
+  },
+  "motion": {
+    "springEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "rippleDurationMs": 560
+  }
+}

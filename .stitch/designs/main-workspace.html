@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lele Pulse — Workstation</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#ffdad2",
+            "surface": "#f5fbf7",
+            "on-primary": "#ffffff",
+            "secondary-container": "#fd5835",
+            "background": "#f5fbf7",
+            "on-primary-fixed": "#002019",
+            "soft-eucalyptus-alt": "#E6F4EE",
+            "on-error": "#ffffff",
+            "surface-container-highest": "#dee4e0",
+            "on-tertiary-container": "#571104",
+            "surface-variant": "#dee4e0",
+            "on-tertiary-fixed-variant": "#7c2d1b",
+            "on-tertiary-fixed": "#3d0600",
+            "on-secondary-fixed-variant": "#8c1900",
+            "on-error-container": "#93000a",
+            "surface-container-low": "#eff5f1",
+            "mint-mist-canvas": "#F3FAF7",
+            "fresh-mint-primary": "#0EA58A",
+            "pure-ceramic-surface": "#FFFFFF",
+            "tertiary-fixed-dim": "#ffb4a4",
+            "coral-persimmon-clash": "#FF5A36",
+            "secondary": "#b52603",
+            "tertiary": "#9b4330",
+            "primary-container": "#0ea58a",
+            "error-container": "#ffdad6",
+            "surface-container": "#e9efeb",
+            "deep-teal-ink": "#132A2E",
+            "primary-fixed-dim": "#5fdbbd",
+            "on-secondary-fixed": "#3d0600",
+            "surface-dim": "#d5dbd8",
+            "primary-fixed": "#7df8d9",
+            "surface-tint": "#006b59",
+            "on-secondary-container": "#570c00",
+            "outline": "#6d7a75",
+            "on-tertiary": "#ffffff",
+            "hairline-border": "rgba(19, 42, 46, 0.10)",
+            "secondary-fixed-dim": "#ffb4a3",
+            "on-primary-fixed-variant": "#005142",
+            "lemon-zest-highlight": "#F4C430",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#ffdad3",
+            "tertiary-container": "#dc755e",
+            "outline-variant": "#bccac4",
+            "inverse-on-surface": "#ecf2ee",
+            "primary": "#006b59",
+            "inverse-primary": "#5fdbbd",
+            "surface-bright": "#f5fbf7",
+            "on-surface-variant": "#3d4945",
+            "surface-container-high": "#e3eae6",
+            "muted-slate-teal": "#527075",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#2b322f",
+            "on-surface": "#171d1b",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#003228",
+            "on-background": "#171d1b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["\"Plus Jakarta Sans, Noto Sans SC, sans-serif\""],
+            "headline-lg": ["\"Outfit, Noto Sans SC, sans-serif\""],
+            "body-sm": ["\"Plus Jakarta Sans, Noto Sans SC, sans-serif\""],
+            "body-lg": ["\"Plus Jakarta Sans, Noto Sans SC, sans-serif\""],
+            "label-md": ["\"Plus Jakarta Sans, Noto Sans SC, sans-serif\""],
+            "headline-sm": ["\"Outfit, Noto Sans SC, sans-serif\""],
+            "mono-tabular": ["\"JetBrains Mono, monospace\""],
+            "headline-md": ["\"Outfit, Noto Sans SC, sans-serif\""]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "mono-tabular": ["13px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      user-select: none;
+    }
+    @keyframes eq-bar-1 {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    @keyframes eq-bar-2 {
+      0%, 100% { height: 12px; }
+      50% { height: 5px; }
+    }
+    @keyframes eq-bar-3 {
+      0%, 100% { height: 7px; }
+      50% { height: 16px; }
+    }
+    .eq-1 { animation: eq-bar-1 0.8s ease-in-out infinite; }
+    .eq-2 { animation: eq-bar-2 0.65s ease-in-out infinite; }
+    .eq-3 { animation: eq-bar-3 0.9s ease-in-out infinite; }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(19, 42, 46, 0.12); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(19, 42, 46, 0.24); }
+  </style>
+</head>
+<body class="bg-mint-mist-canvas text-deep-teal-ink font-body-md text-body-md antialiased overflow-hidden h-screen w-screen flex select-none">
+<!-- 1. Left Compact Navigation Sidebar (SideNavBar) -->
+<aside class="docked full-height left-0 w-64 shrink-0 border-r border-hairline-border dark:border-outline-variant bg-pure-ceramic-surface dark:bg-inverse-surface flex flex-col justify-between h-full p-space-md z-20">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pt-1">
+<div aria-label="Lele Pulse geometric brand mark" class="w-10 h-10 rounded-xl bg-fresh-mint-primary flex items-center justify-center relative overflow-hidden shrink-0">
+<div class="w-5 h-5 rounded-full bg-pure-ceramic-surface"></div>
+<div class="w-3.5 h-3.5 bg-coral-persimmon-clash absolute -bottom-0.5 -right-0.5 rounded-tl-lg"></div>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md font-bold text-deep-teal-ink dark:text-inverse-on-surface leading-tight">Lele Pulse</span>
+<span class="font-body-sm text-body-sm text-muted-slate-teal dark:text-on-surface-variant">Workstation</span>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-soft-eucalyptus-alt text-primary dark:text-inverse-primary font-semibold active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">library_music</span>
+<span class="font-label-md text-label-md">Local Library</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-muted-slate-teal dark:text-on-surface-variant hover:bg-soft-eucalyptus-alt dark:hover:bg-surface-container-high hover:text-deep-teal-ink dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">explore</span>
+<span class="font-label-md text-label-md">Discover Online</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-muted-slate-teal dark:text-on-surface-variant hover:bg-soft-eucalyptus-alt dark:hover:bg-surface-container-high hover:text-deep-teal-ink dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+<span class="font-label-md text-label-md">Favorites</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-muted-slate-teal dark:text-on-surface-variant hover:bg-soft-eucalyptus-alt dark:hover:bg-surface-container-high hover:text-deep-teal-ink dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="font-label-md text-label-md">Recent Plays</span>
+</a>
+</nav>
+<!-- Custom Playlists Section -->
+<div class="flex flex-col gap-2 pt-2 border-t border-hairline-border">
+<div class="flex items-center justify-between px-3">
+<span class="font-body-sm text-body-sm font-semibold text-muted-slate-teal">Playlists</span>
+<span class="font-mono-tabular text-mono-tabular text-muted-slate-teal">3</span>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-deep-teal-ink hover:bg-soft-eucalyptus-alt active:scale-95 transition-all duration-200" href="#">
+<span class="w-3.5 h-3.5 rounded bg-coral-persimmon-clash shrink-0"></span>
+<span class="font-body-md text-body-md truncate">深夜电台</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-deep-teal-ink hover:bg-soft-eucalyptus-alt active:scale-95 transition-all duration-200" href="#">
+<span class="w-3.5 h-3.5 rounded bg-lemon-zest-highlight shrink-0"></span>
+<span class="font-body-md text-body-md truncate">City Pop 精选</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-deep-teal-ink hover:bg-soft-eucalyptus-alt active:scale-95 transition-all duration-200" href="#">
+<span class="w-3.5 h-3.5 rounded bg-fresh-mint-primary shrink-0"></span>
+<span class="font-body-md text-body-md truncate">Lo-Fi 专注</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Bottom Sidebar Actions -->
+<div class="flex flex-col gap-2 pt-3 border-t border-hairline-border">
+<button class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-soft-eucalyptus-alt text-primary font-label-md text-label-md hover:bg-primary-fixed active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Playlist</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-muted-slate-teal hover:bg-soft-eucalyptus-alt hover:text-deep-teal-ink font-label-md text-label-md active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">create_new_folder</span>
+<span>Import Music Folder</span>
+</button>
+</div>
+</aside>
+<!-- Main Workspace Column -->
+<div class="flex-1 flex flex-col h-full min-w-0 relative bg-mint-mist-canvas">
+<!-- 2. Top Header Bar (TopNavBar) -->
+<header class="docked full-width top-0 border-b border-hairline-border dark:border-outline-variant bg-mint-mist-canvas dark:bg-inverse-surface flex justify-between items-center w-full px-space-lg py-space-md z-10 shrink-0">
+<div class="flex items-center gap-3">
+<h1 class="font-headline-md text-headline-md font-bold text-deep-teal-ink dark:text-inverse-on-surface">本地曲库</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-soft-eucalyptus-alt text-primary font-mono-tabular text-mono-tabular">128</span>
+</div>
+<div class="flex items-center gap-4">
+<!-- View Toggle Buttons -->
+<div class="flex items-center bg-pure-ceramic-surface border border-hairline-border rounded-xl p-1 gap-1">
+<button class="p-1.5 rounded-lg bg-soft-eucalyptus-alt text-primary active:scale-95 transition-all duration-200" title="List View" type="button">
+<span class="material-symbols-outlined text-[18px] block">view_list</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:bg-soft-eucalyptus-alt hover:text-deep-teal-ink active:scale-95 transition-all duration-200" title="Grid View" type="button">
+<span class="material-symbols-outlined text-[18px] block">grid_view</span>
+</button>
+</div>
+<!-- Three Dual-Tone Palette Switcher Dots -->
+<div class="flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-pure-ceramic-surface border border-hairline-border" title="Theme Palette">
+<button aria-label="Mint and Persimmon Theme" class="w-5 h-5 rounded-full ring-2 ring-deep-teal-ink ring-offset-2 overflow-hidden flex rotate-45 active:scale-90 transition-transform" onclick="selectPalette(this)" type="button">
+<span class="w-1/2 h-full bg-fresh-mint-primary"></span>
+<span class="w-1/2 h-full bg-coral-persimmon-clash"></span>
+</button>
+<button aria-label="Ultramarine and Lime Theme" class="w-5 h-5 rounded-full opacity-75 hover:opacity-100 overflow-hidden flex rotate-45 active:scale-90 transition-transform" onclick="selectPalette(this)" type="button">
+<span class="w-1/2 h-full bg-primary"></span>
+<span class="w-1/2 h-full bg-lemon-zest-highlight"></span>
+</button>
+<button aria-label="Sea Salt and Apricot Theme" class="w-5 h-5 rounded-full opacity-75 hover:opacity-100 overflow-hidden flex rotate-45 active:scale-90 transition-transform" onclick="selectPalette(this)" type="button">
+<span class="w-1/2 h-full bg-muted-slate-teal"></span>
+<span class="w-1/2 h-full bg-tertiary-container"></span>
+</button>
+</div>
+<!-- Light/Dark Mode Toggle -->
+<button class="w-9 h-9 rounded-full bg-pure-ceramic-surface border border-hairline-border flex items-center justify-center text-deep-teal-ink hover:bg-soft-eucalyptus-alt active:scale-95 transition-all duration-200" id="themeToggleBtn" title="Toggle Light/Dark Mode" type="button">
+<span class="material-symbols-outlined text-[18px]">light_mode</span>
+</button>
+<!-- Search Drawer Toggle -->
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-pure-ceramic-surface border border-hairline-border text-deep-teal-ink hover:bg-soft-eucalyptus-alt font-label-md text-label-md active:scale-95 transition-all duration-200" id="topSearchToggle" onclick="toggleDrawer()" title="Toggle Search Drawer" type="button">
+<span class="material-symbols-outlined text-[18px]">search</span>
+<span>搜索</span>
+</button>
+</div>
+</header>
+<!-- Workspace Body (Center Content + Right Slide-Out Drawer) -->
+<div class="flex-1 flex min-h-0 relative overflow-hidden">
+<!-- 3. Asymmetric Main Content Area -->
+<main class="flex-1 overflow-y-auto px-space-lg pt-space-lg pb-32 flex flex-col gap-space-lg min-w-0">
+<!-- Editorial Color-Block Hero Banner -->
+<section class="bg-pure-ceramic-surface border border-hairline-border rounded-xl p-space-lg flex flex-col md:flex-row items-center gap-space-lg shrink-0">
+<!-- Left: Bold Geometric Album Art Composition -->
+<div class="w-44 h-44 rounded-xl bg-soft-eucalyptus-alt border border-hairline-border relative overflow-hidden shrink-0 flex items-center justify-center">
+<div class="w-28 h-28 rounded-full bg-fresh-mint-primary absolute -top-6 -left-6"></div>
+<div class="w-24 h-24 rounded-xl bg-coral-persimmon-clash absolute -bottom-4 -right-4 rotate-12"></div>
+<div class="w-12 h-12 rounded-full bg-lemon-zest-highlight relative z-10 border-4 border-pure-ceramic-surface"></div>
+</div>
+<!-- Right: Library Info & Actions -->
+<div class="flex-1 flex flex-col justify-between gap-4 min-w-0">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-soft-eucalyptus-alt text-primary font-label-md text-label-md">Curated Workspace</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-deep-teal-ink">本地曲库</h2>
+<p class="font-body-md text-body-md text-muted-slate-teal">无损本地音频收藏与精选华语、日系流行声景，支持即时频谱检索与歌单编排。</p>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+<div class="flex items-center gap-5 font-mono-tabular text-mono-tabular text-deep-teal-ink tabular-nums">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-fresh-mint-primary">audio_file</span>
+<span>128 Tracks</span>
+</div>
+<span class="text-outline-variant">|</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-coral-persimmon-clash">schedule</span>
+<span>08:42:15</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-fresh-mint-primary text-on-primary font-label-md text-label-md hover:opacity-95 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span>Play All</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-pure-ceramic-surface border border-hairline-border text-deep-teal-ink font-label-md text-label-md hover:bg-soft-eucalyptus-alt active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">create_new_folder</span>
+<span>Import Folder</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Clean Track List Table -->
+<section class="bg-pure-ceramic-surface border border-hairline-border rounded-xl overflow-hidden shrink-0">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-hairline-border text-muted-slate-teal font-label-md text-label-md bg-surface-container-low">
+<th class="py-3 pl-5 pr-2 w-12 font-medium">#</th>
+<th class="py-3 px-3 font-medium">Title &amp; Artist</th>
+<th class="py-3 px-3 font-medium">Album</th>
+<th class="py-3 px-3 font-medium w-28">Source</th>
+<th class="py-3 px-3 font-medium w-24 text-right">Duration</th>
+<th class="py-3 pl-3 pr-5 font-medium w-28 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-hairline-border">
+<!-- Active Playing Row -->
+<tr class="bg-soft-eucalyptus-alt transition-colors">
+<td class="py-3.5 pl-5 pr-2">
+<div class="flex items-end gap-0.5 h-4 w-4">
+<span class="w-1 bg-fresh-mint-primary rounded-full eq-1"></span>
+<span class="w-1 bg-fresh-mint-primary rounded-full eq-2"></span>
+<span class="w-1 bg-fresh-mint-primary rounded-full eq-3"></span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-hairline-border shrink-0" data-alt="Minimalist album cover art for Jay Chou's classic ballad, featuring soft mint and warm cream geometric shapes, subtle vinyl texture, bright gallery-airy lighting, clean modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYvDOOtCtawGw3uv-KT1UhBvcHxxpEkAUgA9grzK-jNOlYBUpjMn1CVVTrh0G1kXOTkwzP81iCmVChbL_zonkJEeIKjUlZKmRfpiiziJoS_WH-K-5XeBGypswDEZcmEaEoa4-GrO40h41APsEJLyXIaAoWNAGlcLpR0O2YB8iIkqnHB7ZAx1LAARY-dvF-ltzkUtWWFFF2MJqwv_E6UNv07lNK4OmWixq9gwbban5qlYjejDypZoCrlA8D0SnJ6G8"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-primary truncate">晴天</span>
+<span class="font-body-sm text-body-sm text-muted-slate-teal truncate">周杰伦</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-body-md text-body-md text-deep-teal-ink truncate">叶惠美</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-md bg-pure-ceramic-surface border border-hairline-border font-mono-tabular text-mono-tabular text-primary">FLAC</span>
+</td>
+<td class="py-3.5 px-3 text-right font-mono-tabular text-mono-tabular text-deep-teal-ink tabular-nums">04:29</td>
+<td class="py-3.5 pl-3 pr-5">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-coral-persimmon-clash hover:bg-pure-ceramic-surface active:scale-90 transition-all" onclick="toggleHeart(this)" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-deep-teal-ink hover:bg-pure-ceramic-surface active:scale-90 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">playlist_add</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-3.5 pl-5 pr-2 font-mono-tabular text-mono-tabular text-muted-slate-teal">02</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-hairline-border shrink-0" data-alt="Japanese pop album cover art for Hikaru Utada's First Love, clean minimalist studio photography with soft eucalyptus and pure white tones, subtle editorial typography, high-key lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZSMo7orj8SCMKL2okTLm3-N5-vzFqa3X7gSSPbaNIiYgXcEeCiJan86b9IDqzL7MUfnk7b7kRGkUtgr_R0cWhGk8Da4YcDo-NtibPkS6H5GJrUvl27vti3LMRAFRVhdOA51_x-jHxVioGLDt9UNcdYzGY1i8OWxJ5derA96W97Uu6-wS_z5YlbtFFWr-jujtaU-7CkbYfWmsHbg9v_GuUodGcdyBbhvHGeZO_k_ouBoH7sXuN0o8aR21B7XjfduM"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-deep-teal-ink truncate">First Love</span>
+<span class="font-body-sm text-body-sm text-muted-slate-teal truncate">宇多田ヒカル</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-body-md text-body-md text-muted-slate-teal truncate">First Love</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-md bg-surface-container-low border border-hairline-border font-mono-tabular text-mono-tabular text-muted-slate-teal">WAV</span>
+</td>
+<td class="py-3.5 px-3 text-right font-mono-tabular text-mono-tabular text-muted-slate-teal tabular-nums">04:17</td>
+<td class="py-3.5 pl-3 pr-5">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-coral-persimmon-clash hover:bg-soft-eucalyptus-alt active:scale-90 transition-all" onclick="toggleHeart(this)" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-deep-teal-ink hover:bg-soft-eucalyptus-alt active:scale-90 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">playlist_add</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-3.5 pl-5 pr-2 font-mono-tabular text-mono-tabular text-muted-slate-teal">03</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-hairline-border shrink-0" data-alt="Indie band album artwork featuring dreamy nocturnal sky with geometric persimmon coral moon and deep teal silhouettes, flat modern illustration style, crisp gallery aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnKoYU_tp8vD_Xaykpso7MbsVGfCLwCcqW8dfY9-L79oPcFnRlbWDX-PO2XwVk-Z7MO_qdLe7jMl4CY0QDQZsPPPJ2CWMuL7S8bEag3n9UvD_9OWoLxtyvZuFjUnV-Q58C2LOitBl2vVKF_UI55DVWr3A85n11nu4RlgXHn1vgeYS7JRfddM6DGrbSOjpn_CgSMv5dWx5bDc2xtWFdM85sJIyu8UbN_HwKDL5fxgM4RlSk1AJbJbnphenpvPX2ML4"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-deep-teal-ink truncate">披星戴月的想你</span>
+<span class="font-body-sm text-body-sm text-muted-slate-teal truncate">告五人</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-body-md text-body-md text-muted-slate-teal truncate">肯定句</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-md bg-surface-container-low border border-hairline-border font-mono-tabular text-mono-tabular text-muted-slate-teal">FLAC</span>
+</td>
+<td class="py-3.5 px-3 text-right font-mono-tabular text-mono-tabular text-muted-slate-teal tabular-nums">05:56</td>
+<td class="py-3.5 pl-3 pr-5">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-coral-persimmon-clash hover:bg-soft-eucalyptus-alt active:scale-90 transition-all" onclick="toggleHeart(this)" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-deep-teal-ink hover:bg-soft-eucalyptus-alt active:scale-90 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">playlist_add</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-3.5 pl-5 pr-2 font-mono-tabular text-mono-tabular text-muted-slate-teal">04</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-hairline-border shrink-0" data-alt="Artistic botanical illustration of a bright yellow lemon on a pure ceramic white background with fresh mint shadows, modern Japanese indie music cover aesthetic, crisp vector-like clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYqvUF6kfxbgXsFT-7vtIoLOGVJzBsklKrXplrBKJ22vBIuUXV_yH5bO0TM5Q0qgH_D3e6qYo1pt9O-kJux5y66qtrJDsazKDiZdhU0e3CpqhHtwm-m_itV1cd9iR8CGI28TFrA72M2QH5GOZpDh0pUlh22ZuSFGTKFKV4UHPeywe9JEJdnpz0ivlPPypmb7kAUst35bqyk0dYam_kpO_FN2bl_uBGqVLhcsoKdYuSS-ksSqFehYfUsTUIotV61_w"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-deep-teal-ink truncate">Lemon</span>
+<span class="font-body-sm text-body-sm text-muted-slate-teal truncate">米津玄師</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-body-md text-body-md text-muted-slate-teal truncate">STRAY SHEEP</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-md bg-surface-container-low border border-hairline-border font-mono-tabular text-mono-tabular text-muted-slate-teal">AAC</span>
+</td>
+<td class="py-3.5 px-3 text-right font-mono-tabular text-mono-tabular text-muted-slate-teal tabular-nums">04:15</td>
+<td class="py-3.5 pl-3 pr-5">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-coral-persimmon-clash hover:bg-soft-eucalyptus-alt active:scale-90 transition-all" onclick="toggleHeart(this)" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-deep-teal-ink hover:bg-soft-eucalyptus-alt active:scale-90 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">playlist_add</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-3.5 pl-5 pr-2 font-mono-tabular text-mono-tabular text-muted-slate-teal">05</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-hairline-border shrink-0" data-alt="Minimalist urban architecture photography with soft mint mist sky and warm sunlight, evoking nostalgic Mandopop ballad mood, clean modern framing, bright airy aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyQZnx3YNDiBj2M-1cghTgISQcSLfbGe6f9epeYLxnPm4XvKXlPZWoal56zAfKzzNVSfxLK5HooDsdOGjpnkjLn-QW1p716J9osegfSXuiUDmFsss6btuCXSzG_9Jw2cEEBBjp1Jv_34NKwOaFsC-sA-YViIdTWa5uQYB7yu9HgQr1-3R0OnetZxZ0hJszmNRWBPQOw9vhL96a3Nwe-Hr4_QaWgAcffPkEqfsC4U_U2TBGKkEOG0_MWqPjD4RrYAk"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-deep-teal-ink truncate">遇见</span>
+<span class="font-body-sm text-body-sm text-muted-slate-teal truncate">孙燕姿</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-body-md text-body-md text-muted-slate-teal truncate">The Moment</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-md bg-surface-container-low border border-hairline-border font-mono-tabular text-mono-tabular text-muted-slate-teal">FLAC</span>
+</td>
+<td class="py-3.5 px-3 text-right font-mono-tabular text-mono-tabular text-muted-slate-teal tabular-nums">03:28</td>
+<td class="py-3.5 pl-3 pr-5">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-coral-persimmon-clash hover:bg-soft-eucalyptus-alt active:scale-90 transition-all" onclick="toggleHeart(this)" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-deep-teal-ink hover:bg-soft-eucalyptus-alt active:scale-90 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">playlist_add</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-3.5 pl-5 pr-2 font-mono-tabular text-mono-tabular text-muted-slate-teal">06</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-hairline-border shrink-0" data-alt="Abstract classical piano album cover featuring minimal black and white piano key geometry with a single coral persimmon accent circle, gallery-grade modern design, serene and contemplative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKT_Gw063vVKqW8uBM8SuYFTdKbcYKy8SVFb05DE_mTbbkhik-F22BG_olnq-Hl2ztQUJ6mp9QOd11P3AsPk9GOesUzxo8cIa7uVdrsLLxPKvtvR3Gga_fOYYHKSheCGPgcZO-LHiXIzX1ulH_vvNkg1zBW9h6vHV6XEouOICusmg7qmnScBglCMq74XsuSAdYDgebWenluL8T1Mkfd_3qDOqaE7m555XQ43xhbR8PF9IkbnXU9Nrr1N3GYKFLN4c"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-deep-teal-ink truncate">Merry Christmas Mr. Lawrence</span>
+<span class="font-body-sm text-body-sm text-muted-slate-teal truncate">坂本龍一</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-body-md text-body-md text-muted-slate-teal truncate">1996</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-md bg-surface-container-low border border-hairline-border font-mono-tabular text-mono-tabular text-muted-slate-teal">DSD</span>
+</td>
+<td class="py-3.5 px-3 text-right font-mono-tabular text-mono-tabular text-muted-slate-teal tabular-nums">04:46</td>
+<td class="py-3.5 pl-3 pr-5">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-coral-persimmon-clash hover:bg-soft-eucalyptus-alt active:scale-90 transition-all" onclick="toggleHeart(this)" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-deep-teal-ink hover:bg-soft-eucalyptus-alt active:scale-90 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">playlist_add</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- 4. Right-Edge Slide-Out Search Drawer (380px wide, shown open) -->
+<aside class="w-[380px] shrink-0 h-full bg-pure-ceramic-surface border-l border-hairline-border relative flex flex-col z-20 transition-all duration-300" id="searchDrawer" style="transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);">
+<!-- Vertical Grip Handle Tab in Coral Persimmon -->
+<button class="absolute -left-7 top-1/2 -translate-y-1/2 w-7 py-4 bg-coral-persimmon-clash text-on-primary rounded-l-xl flex flex-col items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-95 transition-all" onclick="toggleDrawer()" title="收起搜索抽屉" type="button">
+<span class="material-symbols-outlined text-[16px]" id="drawerChevron">chevron_right</span>
+<span class="font-body-sm text-body-sm font-semibold tracking-wider" style="writing-mode: vertical-rl;">搜索抽屉</span>
+</button>
+<!-- Drawer Content -->
+<div class="flex-1 flex flex-col p-space-md gap-4 overflow-y-auto pb-28">
+<!-- Pill-Shaped Dual-State Sliding Switch Toggle -->
+<div class="bg-surface-container-low border border-hairline-border rounded-full p-1 grid grid-cols-2 relative">
+<button class="py-1.5 rounded-full font-label-md text-label-md text-muted-slate-teal transition-colors z-10" id="tabLocal" onclick="switchSearchMode('local')" type="button">本地曲库</button>
+<button class="py-1.5 rounded-full font-label-md text-label-md bg-pure-ceramic-surface text-deep-teal-ink shadow-sm border border-hairline-border transition-colors z-10" id="tabOnline" onclick="switchSearchMode('online')" type="button">在线搜索</button>
+</div>
+<!-- Platform Selector Pills -->
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5">
+<button class="px-2.5 py-1 rounded-full bg-soft-eucalyptus-alt text-primary border border-hairline-border font-body-sm text-body-sm font-medium" type="button">网易云</button>
+<button class="px-2.5 py-1 rounded-full bg-pure-ceramic-surface text-muted-slate-teal border border-hairline-border hover:bg-soft-eucalyptus-alt font-body-sm text-body-sm" type="button">QQ 音乐</button>
+<button class="px-2.5 py-1 rounded-full bg-pure-ceramic-surface text-muted-slate-teal border border-hairline-border hover:bg-soft-eucalyptus-alt font-body-sm text-body-sm" type="button">酷我</button>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-fresh-mint-primary"></span>
+<button class="font-body-sm text-body-sm text-primary font-medium hover:underline" type="button">已登录</button>
+</div>
+</div>
+<!-- Search Input Field -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[18px] text-muted-slate-teal absolute left-3">search</span>
+<input class="w-full pl-9 pr-9 py-2.5 rounded-xl bg-surface-container-low border border-hairline-border font-body-md text-body-md text-deep-teal-ink placeholder:text-muted-slate-teal focus:outline-none focus:ring-2 focus:ring-fresh-mint-primary focus:bg-pure-ceramic-surface transition-all" placeholder="搜索曲目、歌手或专辑..." type="text" value="City Pop"/>
+<button class="absolute right-2.5 p-1 rounded-full text-muted-slate-teal hover:text-deep-teal-ink hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[16px] block">close</span>
+</button>
+</div>
+<!-- Online Search Result Cards -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between text-muted-slate-teal font-body-sm text-body-sm px-1">
+<span>搜索结果</span>
+<span class="font-mono-tabular text-mono-tabular">3</span>
+</div>
+<!-- Result Card 1 -->
+<div class="p-2.5 rounded-xl bg-surface-container-low border border-hairline-border hover:bg-soft-eucalyptus-alt transition-colors flex items-center gap-3">
+<img class="w-12 h-12 rounded-lg object-cover border border-hairline-border shrink-0" data-alt="Retro 1980s Japanese City Pop album cover with neon mint and coral sunset over ocean horizon, clean geometric vector art style, vibrant yet airy aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsaTMulfmvsQmVDUjg1QDgkJiGQL6knd7fkSvUEVEYvUVwNe0NywbzO12I6ZMhjXOsbfxjfWYFqH7EQoM5N0JZz-SCZ3_0nqObMJgRDMaPqF2s17n5lBjGLk6fiZN0TMACs9PNGqnTfULQHOmGBys2Cs_vO0NB1skrQxk6N5Sdg-lRAJKVnYPOr085GWwgJLyS-q2Yfm3IRF-fuK1rBE0VXK9uvxgdhZyjzDhhrltWLln_1Wby0OmFbFf83q4zzYU"/>
+<div class="flex-1 min-w-0">
+<div class="font-label-md text-label-md text-deep-teal-ink truncate">Plastic Love</div>
+<div class="font-body-sm text-body-sm text-muted-slate-teal truncate">竹内まりや · Variety</div>
+<div class="font-mono-tabular text-mono-tabular text-muted-slate-teal mt-0.5">04:51</div>
+</div>
+<div class="flex items-center gap-0.5 shrink-0">
+<button class="p-1.5 rounded-lg text-fresh-mint-primary hover:bg-pure-ceramic-surface active:scale-90 transition-all" title="Play" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-deep-teal-ink hover:bg-pure-ceramic-surface active:scale-90 transition-all" title="Add to Queue" type="button">
+<span class="material-symbols-outlined text-[18px]">queue_music</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-coral-persimmon-clash hover:bg-pure-ceramic-surface active:scale-90 transition-all" onclick="toggleHeart(this)" title="Favorite" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+</div>
+<!-- Result Card 2 -->
+<div class="p-2.5 rounded-xl bg-surface-container-low border border-hairline-border hover:bg-soft-eucalyptus-alt transition-colors flex items-center gap-3">
+<img class="w-12 h-12 rounded-lg object-cover border border-hairline-border shrink-0" data-alt="Bright coastal summer City Pop album artwork featuring turquoise sea, lemon yellow sun, and minimalist palm silhouette, crisp modern editorial illustration." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOD3WHhm_3RonwRmYBeORIkCYq7MAA0uJf4rBoGLlCHeYrYsMdhjLVA50Kh1YsRHpe47dM0IcbifgKwjXD63AA19nan6wgirmRHx2O_p5lzDixXMbOc5ciGNJ0TZ6bo5Hfe_NlpLuIINXBdTkLtS6xk9WoPwOpQV8LBtPktv4CWeb782ZQk8-dY9mV8KTFH3IZeXx04PrR0mDmVBScibRQSMmItqUiyTgPGIMmHyybM7Vkm7wxNIJ4HkGZspvBzcI"/>
+<div class="flex-1 min-w-0">
+<div class="font-label-md text-label-md text-deep-teal-ink truncate">RIDE ON TIME</div>
+<div class="font-body-sm text-body-sm text-muted-slate-teal truncate">山下達郎 · RIDE ON TIME</div>
+<div class="font-mono-tabular text-mono-tabular text-muted-slate-teal mt-0.5">04:25</div>
+</div>
+<div class="flex items-center gap-0.5 shrink-0">
+<button class="p-1.5 rounded-lg text-fresh-mint-primary hover:bg-pure-ceramic-surface active:scale-90 transition-all" title="Play" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-deep-teal-ink hover:bg-pure-ceramic-surface active:scale-90 transition-all" title="Add to Queue" type="button">
+<span class="material-symbols-outlined text-[18px]">queue_music</span>
+</button>
+<button class="p-1.5 rounded-lg text-coral-persimmon-clash hover:bg-pure-ceramic-surface active:scale-90 transition-all" onclick="toggleHeart(this)" title="Favorite" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+</div>
+<!-- Result Card 3 -->
+<div class="p-2.5 rounded-xl bg-surface-container-low border border-hairline-border hover:bg-soft-eucalyptus-alt transition-colors flex items-center gap-3">
+<img class="w-12 h-12 rounded-lg object-cover border border-hairline-border shrink-0" data-alt="Midnight Tokyo skyline City Pop cover art in deep teal ink and soft mint mist tones with glowing coral windows, clean geometric minimalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEqsGbotsVTOhE0TRHW3bynoj8nnhM-9Fup7q41bqm8lFhv6E84QRwD1W5Wdf9lHu94ki8dcqZeKdf33yTrjBTC0hiFGtVc7iqX5OYA8GzoupV2-kTfWHNcVYIuQ5GuAT2ONzYb4Gdilm2q7I0qS9W5Bzyi6g6x9pfHZJpRIoNkgpIXHKtOo_RrJRP4tr-iuD7wIeLqUXe3u-G8eIfrw3704L6U1ZDhHAXpDDej1jaDKUYAMQ6-0IPNzMg5wV5kMs"/>
+<div class="flex-1 min-w-0">
+<div class="font-label-md text-label-md text-deep-teal-ink truncate">真夜中のドア / Stay With Me</div>
+<div class="font-body-sm text-body-sm text-muted-slate-teal truncate">松原みき · Pocket Park</div>
+<div class="font-mono-tabular text-mono-tabular text-muted-slate-teal mt-0.5">05:12</div>
+</div>
+<div class="flex items-center gap-0.5 shrink-0">
+<button class="p-1.5 rounded-lg text-fresh-mint-primary hover:bg-pure-ceramic-surface active:scale-90 transition-all" title="Play" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-deep-teal-ink hover:bg-pure-ceramic-surface active:scale-90 transition-all" title="Add to Queue" type="button">
+<span class="material-symbols-outlined text-[18px]">queue_music</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-coral-persimmon-clash hover:bg-pure-ceramic-surface active:scale-90 transition-all" onclick="toggleHeart(this)" title="Favorite" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- 5. Bottom Floating Player Dock Bar -->
+<div class="absolute bottom-4 left-6 right-6 z-30 pointer-events-none flex justify-center">
+<div class="pointer-events-auto w-full max-w-6xl bg-pure-ceramic-surface border border-hairline-border rounded-xl px-5 py-3 shadow-lg flex items-center justify-between gap-6">
+<!-- Left: Current Track -->
+<div class="flex items-center gap-3 w-64 shrink-0">
+<img class="w-11 h-11 rounded-lg object-cover border border-hairline-border shrink-0" data-alt="Minimalist album cover art for Jay Chou's classic ballad, featuring soft mint and warm cream geometric shapes, subtle vinyl texture, bright gallery-airy lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpLYURNrNzhrsKseaT0HbyBzSvMbsaZ5XclgWaem9KdC1JETQMb5K5Bu3vYe_7Ehspts_H1qePZCSfhf6ufTvy19DkPWWFLdVFWPH6RgD6FFFLM769CrGI_g_FFbTwUNHOx4HRwYdrGdSqcouzkhHVrOg1SH9Mo2EdN966I-Nap8MprCBg5OABzBVgPaGYQE_ar72X22XrHhBV4GUmDSKkRkpXoXosEpMvdn9RETYbwnHhOhXduIM4Z0ADFqAmZCo"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-md text-label-md font-semibold text-deep-teal-ink truncate">晴天</span>
+<span class="font-body-sm text-body-sm text-muted-slate-teal truncate">周杰伦</span>
+</div>
+<button class="p-1.5 rounded-lg text-coral-persimmon-clash hover:bg-soft-eucalyptus-alt active:scale-90 transition-all shrink-0" onclick="toggleHeart(this)" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<!-- Center: Playback Controls & Seek Bar -->
+<div class="flex-1 flex flex-col items-center gap-1.5 max-w-xl">
+<div class="flex items-center gap-4">
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-deep-teal-ink hover:bg-soft-eucalyptus-alt active:scale-90 transition-all" title="Shuffle" type="button">
+<span class="material-symbols-outlined text-[18px]">shuffle</span>
+</button>
+<button class="p-1.5 rounded-lg text-deep-teal-ink hover:bg-soft-eucalyptus-alt active:scale-90 transition-all" title="Previous" type="button">
+<span class="material-symbols-outlined text-[22px]">skip_previous</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-fresh-mint-primary text-on-primary flex items-center justify-center hover:opacity-95 active:scale-95 transition-all" id="dockPlayBtn" onclick="togglePlay(this)" title="Play / Pause" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button class="p-1.5 rounded-lg text-deep-teal-ink hover:bg-soft-eucalyptus-alt active:scale-90 transition-all" title="Next" type="button">
+<span class="material-symbols-outlined text-[22px]">skip_next</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-deep-teal-ink hover:bg-soft-eucalyptus-alt active:scale-90 transition-all" title="Lyrics" type="button">
+<span class="material-symbols-outlined text-[18px]">lyrics</span>
+</button>
+</div>
+<div class="w-full flex items-center gap-3">
+<span class="font-mono-tabular text-mono-tabular text-muted-slate-teal tabular-nums">01:42</span>
+<div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden cursor-pointer relative group">
+<div class="h-full w-2/5 bg-fresh-mint-primary rounded-full"></div>
+</div>
+<span class="font-mono-tabular text-mono-tabular text-muted-slate-teal tabular-nums">04:29</span>
+</div>
+</div>
+<!-- Right: Queue & Volume -->
+<div class="flex items-center justify-end gap-3 w-52 shrink-0">
+<button class="p-1.5 rounded-lg text-muted-slate-teal hover:text-deep-teal-ink hover:bg-soft-eucalyptus-alt active:scale-90 transition-all" title="Queue" type="button">
+<span class="material-symbols-outlined text-[18px]">queue_music</span>
+</button>
+<div class="flex items-center gap-2 flex-1 max-w-[120px]">
+<button class="p-1 rounded-lg text-muted-slate-teal hover:text-deep-teal-ink" type="button">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+<div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden cursor-pointer">
+<div class="h-full w-3/4 bg-deep-teal-ink rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+    function toggleDrawer() {
+      const drawer = document.getElementById('searchDrawer');
+      const chevron = document.getElementById('drawerChevron');
+      if (drawer.classList.contains('w-[380px]')) {
+        drawer.classList.remove('w-[380px]');
+        drawer.classList.add('w-0', 'border-l-0');
+        chevron.textContent = 'chevron_left';
+      } else {
+        drawer.classList.remove('w-0', 'border-l-0');
+        drawer.classList.add('w-[380px]');
+        chevron.textContent = 'chevron_right';
+      }
+    }
+
+    function switchSearchMode(mode) {
+      const tabLocal = document.getElementById('tabLocal');
+      const tabOnline = document.getElementById('tabOnline');
+      if (mode === 'local') {
+        tabLocal.className = 'py-1.5 rounded-full font-label-md text-label-md bg-pure-ceramic-surface text-deep-teal-ink shadow-sm border border-hairline-border transition-colors z-10';
+        tabOnline.className = 'py-1.5 rounded-full font-label-md text-label-md text-muted-slate-teal transition-colors z-10';
+      } else {
+        tabOnline.className = 'py-1.5 rounded-full font-label-md text-label-md bg-pure-ceramic-surface text-deep-teal-ink shadow-sm border border-hairline-border transition-colors z-10';
+        tabLocal.className = 'py-1.5 rounded-full font-label-md text-label-md text-muted-slate-teal transition-colors z-10';
+      }
+    }
+
+    function toggleHeart(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const isFilled = icon.style.fontVariationSettings.includes('1');
+      if (isFilled) {
+        icon.style.fontVariationSettings = "'FILL' 0";
+        btn.classList.remove('text-coral-persimmon-clash');
+        btn.classList.add('text-muted-slate-teal');
+      } else {
+        icon.style.fontVariationSettings = "'FILL' 1";
+        btn.classList.remove('text-muted-slate-teal');
+        btn.classList.add('text-coral-persimmon-clash');
+      }
+    }
+
+    function togglePlay(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      icon.textContent = icon.textContent.trim() === 'pause' ? 'play_arrow' : 'pause';
+    }
+
+    function selectPalette(btn) {
+      const siblings = btn.parentElement.querySelectorAll('button');
+      siblings.forEach(s => {
+        s.classList.remove('ring-2', 'ring-deep-teal-ink', 'ring-offset-2');
+        s.classList.add('opacity-75');
+      });
+      btn.classList.remove('opacity-75');
+      btn.classList.add('ring-2', 'ring-deep-teal-ink', 'ring-offset-2');
+    }
+  </script>
+</body></html>
