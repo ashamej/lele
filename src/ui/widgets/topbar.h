@@ -22,6 +22,7 @@ signals:
 
 protected:
     void paintEvent(QPaintEvent *event) override;
+    void keyPressEvent(QKeyEvent *event) override;
     void mousePressEvent(QMouseEvent *event) override;
     void enterEvent(QEnterEvent *event) override;
     void leaveEvent(QEvent *event) override;
@@ -38,13 +39,16 @@ class TopBarWidget : public QWidget
 public:
     explicit TopBarWidget(QWidget *parent = nullptr);
 
-    void setTitle(const QString &title, int badgeCount = -1);
+    void setHistoryEnabled(bool back, bool forward);
     void setShowViewToggle(bool show);
     void setGridMode(bool grid);
     void setDrawerOpen(bool open);
     void applyTheme();
 
 signals:
+    void appearanceRequested();
+    void backRequested();
+    void forwardRequested();
     void viewModeChanged(bool grid);
     void paletteSwitchRequested(ClashPalette id, const QPoint &globalOrigin);
     void darkToggleRequested(const QPoint &globalOrigin);
@@ -54,14 +58,16 @@ protected:
     void paintEvent(QPaintEvent *event) override;
 
 private:
-    QLabel *m_titleLabel = nullptr;
-    QLabel *m_badgeLabel = nullptr;
+    QPushButton *m_back = nullptr;
+    QPushButton *m_forward = nullptr;
+    QLabel *m_searchHint = nullptr;
     QWidget *m_viewBox = nullptr;
     QPushButton *m_listBtn = nullptr;
     QPushButton *m_gridBtn = nullptr;
     QWidget *m_dotsBox = nullptr;
+    QPushButton *m_wallpaper = nullptr;
     QPushButton *m_darkBtn = nullptr;
     QPushButton *m_drawerBtn = nullptr;
     bool m_gridMode = false;
-    bool m_drawerOpen = true;
+    bool m_drawerOpen = false;
 };

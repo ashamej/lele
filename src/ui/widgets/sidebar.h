@@ -18,6 +18,7 @@ public:
                            QWidget *parent = nullptr);
 
     void setActiveRoute(const QString &route); // "library" | "discover" | "playlist:<id>"
+    void setCompact(bool compact);
     void applyTheme();
     void refreshPlaylists();
 
@@ -43,6 +44,7 @@ private:
     PlaylistManager *m_playlists = nullptr;
     QString m_activeRoute = QStringLiteral("library");
 
+    bool m_compact = false;
     QWidget *m_brandLogo = nullptr;
     QLabel *m_brandTitle = nullptr;
     QLabel *m_brandSub = nullptr;

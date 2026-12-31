@@ -1,3 +1,4 @@
+#include "ui/theme/wallpaper.h"
 #include "discoverpage.h"
 
 #include <QGridLayout>
@@ -53,7 +54,7 @@ DiscoverPage::DiscoverPage(PlaybackController *controller, QWidget *parent)
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     auto *body = new QWidget();
     auto *lay = new QVBoxLayout(body);
-    lay->setContentsMargins(24, 22, 24, 118);
+    lay->setContentsMargins(24, 22, 24, 10);
     lay->setSpacing(20);
 
     m_banner = new ClashBanner(body);
@@ -138,7 +139,7 @@ void DiscoverPage::applyTheme()
         const bool ok = m_controller->isPlatformLoggedIn(key);
         auto *card = new QWidget(m_provGrid);
         card->setStyleSheet(
-            QStringLiteral("background: %1; border: 1px solid %2; border-radius: 20px;").arg(c.surface.name(), bStr));
+            QStringLiteral("background: %1; border: 1px solid %2; border-radius: 20px;").arg(Wallpaper::tint(), bStr));
         auto *cl = new QVBoxLayout(card);
         cl->setContentsMargins(18, 16, 18, 16);
         cl->setSpacing(10);
@@ -207,7 +208,7 @@ void DiscoverPage::applyTheme()
         btn->setStyleSheet(
             QStringLiteral("QPushButton { background: %1; border: 1px solid %2; border-radius: 18px; text-align: left; } "
                            "QPushButton:hover { border-color: %3; }")
-                .arg(c.surface.name(), bStr, c.clash.name()));
+                .arg(Wallpaper::tint(), bStr, c.clash.name()));
         auto *hl = new QVBoxLayout(btn);
         hl->setContentsMargins(16, 12, 16, 12);
         hl->setSpacing(4);

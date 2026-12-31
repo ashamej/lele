@@ -1,3 +1,4 @@
+#include "ui/theme/wallpaper.h"
 #include "searchdrawer.h"
 
 #include <QEasingCurve>
@@ -577,6 +578,8 @@ void SearchSlideDrawer::setOpen(bool open, bool animated)
         return;
     m_open = open;
     m_grip->setState(m_open, isOnlineMode());
+    m_card->setEnabled(open);
+    if (open) focusSearch();
     m_slideAnim->stop();
     if (animated) {
         m_slideAnim->setStartValue(m_openProgress);
@@ -586,6 +589,13 @@ void SearchSlideDrawer::setOpen(bool open, bool animated)
         m_openProgress = m_open ? 1.0 : 0.0;
         emit openProgressChanged(m_openProgress);
     }
+}
+
+void SearchSlideDrawer::focusSearch()
+{
+    auto *input = isOnlineMode() ? m_onlineInput : m_localInput;
+    input->setFocus(Qt::ShortcutFocusReason);
+    input->selectAll();
 }
 
 void SearchSlideDrawer::toggleOpen()
@@ -854,7 +864,7 @@ void SearchSlideDrawer::paintEvent(QPaintEvent *)
     p.setRenderHint(QPainter::Antialiasing, true);
 
     const QRect cardRect(kGripWidth, 0, width() - kGripWidth, height());
-    p.fillRect(cardRect, c.surface);
+    Wallpaper::glass(this, p, cardRect, 0, 24);
     p.setPen(QPen(c.border, 1.0));
     p.drawLine(cardRect.topLeft(), cardRect.bottomLeft());
 }

@@ -1,3 +1,4 @@
+#include "ui/theme/wallpaper.h"
 #include "playlistpage.h"
 
 #include <QHBoxLayout>
@@ -33,7 +34,7 @@ PlaylistPage::PlaylistPage(PlaylistManager *playlists,
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     auto *body = new QWidget();
     auto *lay = new QVBoxLayout(body);
-    lay->setContentsMargins(24, 22, 24, 118);
+    lay->setContentsMargins(24, 22, 24, 10);
     lay->setSpacing(20);
 
     m_headerCard = new QWidget(body);
@@ -167,7 +168,7 @@ void PlaylistPage::applyTheme()
                              .arg(c.border.red()).arg(c.border.green())
                              .arg(c.border.blue()).arg(c.border.alpha());
     m_headerCard->setStyleSheet(
-        QStringLiteral("background: %1; border: 1px solid %2; border-radius: 24px;").arg(c.surface.name(), bStr));
+        QStringLiteral("background: %1; border: 1px solid %2; border-radius: 24px;").arg(Wallpaper::tint(), bStr));
     m_typeBadge->setStyleSheet(
         QStringLiteral("background: %1; color: %2; border-radius: 10px; padding: 3px 10px; font-size: 11px; font-weight: 700; border: none;")
             .arg(c.surfaceAlt.name(), c.muted.name()));

@@ -1,3 +1,4 @@
+#include "ui/theme/wallpaper.h"
 #include "librarypage.h"
 
 #include <QHBoxLayout>
@@ -25,19 +26,9 @@ public:
 protected:
     void paintEvent(QPaintEvent *) override
     {
-        const ThemeColors &c = ThemeManager::instance().palette();
         QPainter p(this);
         p.setRenderHint(QPainter::Antialiasing, true);
-        p.setPen(QPen(c.border, 1.0));
-        p.setBrush(c.surface);
-        p.drawRoundedRect(QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), 24.0, 24.0);
-
-        p.save();
-        p.setClipRect(rect().adjusted(1, 1, -1, -1));
-        p.setPen(Qt::NoPen);
-        p.setBrush(c.clashSoft);
-        p.drawEllipse(QPointF(width() - 40, 12), 86, 86);
-        p.restore();
+        Wallpaper::libraryBanner(this, p);
     }
 };
 } // namespace
@@ -61,7 +52,7 @@ LibraryPage::LibraryPage(LocalLibraryManager *library,
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     auto *body = new QWidget();
     auto *lay = new QVBoxLayout(body);
-    lay->setContentsMargins(24, 22, 24, 118);
+    lay->setContentsMargins(24, 22, 24, 10);
     lay->setSpacing(20);
 
     // 非对称撞色 Hero 卡

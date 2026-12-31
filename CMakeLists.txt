@@ -38,6 +38,8 @@ set(APP_SOURCES
     src/core/playback/playbackcontroller.cpp
     src/ui/dialogs/webloginwindow.h
     src/ui/dialogs/webloginwindow.cpp
+    src/ui/theme/wallpaper.h
+    src/ui/theme/wallpaper.cpp
     src/ui/theme/thememanager.h
     src/ui/theme/thememanager.cpp
     src/ui/widgets/icons.h

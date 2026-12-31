@@ -128,6 +128,7 @@ public:
 
     void setOpen(bool open, bool animated = true);
     void toggleOpen();
+    void focusSearch();
     void setModeOnline(bool online, bool animated = true);
     void searchOnlineKeyword(const QString &keyword, const QString &providerKey = QString());
     void setDemoOnlineResults(const QVector<Track> &tracks, const QString &keyword);

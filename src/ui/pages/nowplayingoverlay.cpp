@@ -1,3 +1,4 @@
+#include "ui/theme/wallpaper.h"
 #include "nowplayingoverlay.h"
 
 #include <QFileDialog>
@@ -481,16 +482,16 @@ void NowPlayingOverlay::applyTheme()
                               .arg(c.primarySoft.blue()).arg(c.primarySoft.alpha());
 
     m_backBtn->setIcon(Icons::icon(AppIcon::ChevronDown, c.ink, 19));
-    m_backBtn->setStyleSheet(QStringLiteral("QPushButton { background: %1; border: 1px solid %2; border-radius: 19px; }").arg(c.surface.name(), bStr));
+    m_backBtn->setStyleSheet(QStringLiteral("QPushButton { background: %1; border: 1px solid %2; border-radius: 19px; }").arg(Wallpaper::tint(), bStr));
     m_statusPill->setStyleSheet(
         QStringLiteral("background: %1; border: 1px solid %2; border-radius: 14px; padding: 6px 14px; font-size: 12px; font-weight: 700; color: %3;")
-            .arg(c.surface.name(), bStr, c.primary.name()));
-    m_dotsBox->setStyleSheet(QStringLiteral("background: %1; border: 1px solid %2; border-radius: 18px;").arg(c.surface.name(), bStr));
+            .arg(Wallpaper::tint(), bStr, c.primary.name()));
+    m_dotsBox->setStyleSheet(QStringLiteral("background: %1; border: 1px solid %2; border-radius: 18px;").arg(Wallpaper::tint(), bStr));
     m_darkBtn->setIcon(Icons::icon(c.dark ? AppIcon::Sun : AppIcon::Moon, c.ink, 17));
-    m_darkBtn->setStyleSheet(QStringLiteral("QPushButton { background: %1; border: 1px solid %2; border-radius: 19px; }").arg(c.surface.name(), bStr));
+    m_darkBtn->setStyleSheet(QStringLiteral("QPushButton { background: %1; border: 1px solid %2; border-radius: 19px; }").arg(Wallpaper::tint(), bStr));
 
     if (QWidget *lc = findChild<QWidget *>(QStringLiteral("npLeftCard"))) {
-        lc->setStyleSheet(QStringLiteral("QWidget#npLeftCard { background: %1; border: 1px solid %2; border-radius: 26px; }").arg(c.surface.name(), bStr));
+        lc->setStyleSheet(QStringLiteral("QWidget#npLeftCard { background: %1; border: 1px solid %2; border-radius: 26px; }").arg(Wallpaper::tint(), bStr));
     }
     m_sourceBadge->setStyleSheet(QStringLiteral("background: %1; color: %2; border-radius: 10px; padding: 3px 10px; font-size: 11px; font-weight: 700; border: none;").arg(pSoft, c.primary.name()));
     m_titleLabel->setStyleSheet(QStringLiteral("color: %1; border: none;").arg(c.ink.name()));
@@ -515,5 +516,5 @@ void NowPlayingOverlay::paintEvent(QPaintEvent *)
 {
     const ThemeColors &c = ThemeManager::instance().palette();
     QPainter p(this);
-    p.fillRect(rect(), c.canvas);
+    Wallpaper::glass(this, p, rect(), 0, -8);
 }

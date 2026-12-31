@@ -36,6 +36,7 @@ protected:
 private:
     void setupShortcuts();
     void layoutFloatingLayers();
+    void showRoute(const QString &route);
     void navigateTo(const QString &route);
     void switchThemeWithRipple(bool toggleDark, ClashPalette targetPalette, const QPoint &globalOrigin);
     void applyThemeAll();
@@ -68,5 +69,7 @@ private:
     qreal m_npProgress = 0.0;
     bool m_npOpen = false;
     QVariantAnimation *m_npAnim = nullptr;
+    QStringList m_backHistory;
+    QStringList m_forwardHistory;
     QString m_currentRoute = QStringLiteral("library");
 };

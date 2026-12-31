@@ -1,3 +1,4 @@
+#include "ui/theme/wallpaper.h"
 #include "trackviews.h"
 
 #include <QFileInfo>
@@ -60,9 +61,13 @@ protected:
         const ThemeColors &c = ThemeManager::instance().palette();
         QPainter p(this);
         p.setRenderHint(QPainter::Antialiasing, true);
-        p.setPen(QPen(m_highlight ? c.primary : c.border, 1.0));
-        p.setBrush(m_highlight ? c.primarySoft : c.surface);
-        p.drawRoundedRect(QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), 20.0, 20.0);
+        const QRectF box = QRectF(rect()).adjusted(.5, .5, -.5, -.5);
+        Wallpaper::glass(this, p, box, 20, 6);
+        if (m_highlight) {
+            p.setPen(c.primary);
+            p.setBrush(c.primarySoft);
+            p.drawRoundedRect(box, 20, 20);
+        }
     }
 
 private:

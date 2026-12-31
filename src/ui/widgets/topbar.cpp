@@ -1,3 +1,4 @@
+#include "ui/theme/wallpaper.h"
 #include "topbar.h"
 
 #include <QHBoxLayout>
@@ -16,11 +17,22 @@ PaletteDotButton::PaletteDotButton(ClashPalette id, QWidget *parent)
     setFixedSize(26, 26);
     setCursor(Qt::PointingHandCursor);
     const ThemeColors meta = ThemeManager::colorsFor(id, false);
+    setFocusPolicy(Qt::StrongFocus);
+    setAccessibleName(meta.name);
     setToolTip(QStringLiteral("切换至「%1」（圆形波纹扩散）").arg(meta.name));
 }
 
-void PaletteDotButton::mousePressEvent(QMouseEvent *)
+void PaletteDotButton::keyPressEvent(QKeyEvent *event)
 {
+    if (event->key() == Qt::Key_Return || event->key() == Qt::Key_Space)
+        emit selected(m_id, mapToGlobal(rect().center()));
+    else
+        QWidget::keyPressEvent(event);
+}
+
+void PaletteDotButton::mousePressEvent(QMouseEvent *event)
+{
+    if (event->button() != Qt::LeftButton) return;
     emit selected(m_id, mapToGlobal(rect().center()));
 }
 
@@ -45,8 +57,8 @@ void PaletteDotButton::paintEvent(QPaintEvent *)
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing, true);
 
-    if (active) {
-        p.setPen(QPen(cur.ink, 1.8));
+    if (active || hasFocus()) {
+        p.setPen(QPen(hasFocus() ? cur.primary : cur.ink, 1.8));
         p.setBrush(Qt::NoBrush);
         p.drawEllipse(QPointF(width() / 2.0, height() / 2.0), 11.4, 11.4);
     }
@@ -75,20 +87,21 @@ TopBarWidget::TopBarWidget(QWidget *parent)
     h->setContentsMargins(24, 0, 24, 0);
     h->setSpacing(12);
 
-    m_titleLabel = new QLabel(QStringLiteral("本地曲库"), this);
-    QFont tf = m_titleLabel->font();
-    tf.setPixelSize(22);
-    tf.setBold(true);
-    m_titleLabel->setFont(tf);
-    h->addWidget(m_titleLabel);
-
-    m_badgeLabel = new QLabel(QStringLiteral("0"), this);
-    m_badgeLabel->setAlignment(Qt::AlignCenter);
-    h->addWidget(m_badgeLabel);
-    h->addStretch();
+    m_back = new QPushButton(this);
+    m_forward = new QPushButton(this);
+    for (auto *button : {m_back, m_forward}) {
+        button->setFixedSize(32, 32);
+        button->setCursor(Qt::PointingHandCursor);
+        h->addWidget(button);
+    }
+    m_back->setToolTip(QStringLiteral("后退"));
+    m_forward->setToolTip(QStringLiteral("前进"));
+    connect(m_back, &QPushButton::clicked, this, &TopBarWidget::backRequested);
+    connect(m_forward, &QPushButton::clicked, this, &TopBarWidget::forwardRequested);
 
     // 列表/网格切换盒
     m_viewBox = new QWidget(this);
+    m_viewBox->setFixedHeight(40);
     auto *vb = new QHBoxLayout(m_viewBox);
     vb->setContentsMargins(4, 4, 4, 4);
     vb->setSpacing(2);
@@ -128,26 +141,39 @@ TopBarWidget::TopBarWidget(QWidget *parent)
     });
     h->addWidget(m_darkBtn);
 
-    // 右侧抽屉触发胶囊
-    m_drawerBtn = new QPushButton(QStringLiteral(" 搜索"), this);
+    m_wallpaper = new QPushButton(QStringLiteral(" 壁纸"), this);
+    m_wallpaper->setObjectName("softPrimaryBtn");
+    m_wallpaper->setFixedHeight(38);
+    m_wallpaper->setCursor(Qt::PointingHandCursor);
+    m_wallpaper->setToolTip(QStringLiteral("外观与壁纸"));
+    connect(m_wallpaper, &QPushButton::clicked, this, &TopBarWidget::appearanceRequested);
+    h->addWidget(m_wallpaper);
+
+    // 固定搜索入口，展开时保留位置
+    m_drawerBtn = new QPushButton(QStringLiteral("  搜索音乐"), this);
     m_drawerBtn->setFixedHeight(38);
     m_drawerBtn->setCursor(Qt::PointingHandCursor);
     m_drawerBtn->setToolTip(QStringLiteral("展开/收起右侧搜索抽屉 (Ctrl+K)"));
     connect(m_drawerBtn, &QPushButton::clicked, this, &TopBarWidget::drawerToggleRequested);
-    h->addWidget(m_drawerBtn);
+    m_drawerBtn->setFixedWidth(268);
+    m_searchHint = new QLabel(QStringLiteral("Ctrl+K"), m_drawerBtn);
+    m_searchHint->setAttribute(Qt::WA_TransparentForMouseEvents);
+    m_searchHint->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    auto *hintLayout = new QHBoxLayout(m_drawerBtn);
+    hintLayout->setContentsMargins(0, 0, 14, 0);
+    hintLayout->addWidget(m_searchHint);
+    h->insertWidget(2, m_drawerBtn);
+    h->insertStretch(3);
+    QWidget::setTabOrder(m_forward, m_drawerBtn);
+    QWidget::setTabOrder(m_drawerBtn, m_listBtn);
 
     applyTheme();
 }
 
-void TopBarWidget::setTitle(const QString &title, int badgeCount)
+void TopBarWidget::setHistoryEnabled(bool back, bool forward)
 {
-    m_titleLabel->setText(title);
-    if (badgeCount >= 0) {
-        m_badgeLabel->setText(QString::number(badgeCount));
-        m_badgeLabel->show();
-    } else {
-        m_badgeLabel->hide();
-    }
+    m_back->setEnabled(back);
+    m_forward->setEnabled(forward);
 }
 
 void TopBarWidget::setShowViewToggle(bool show)
@@ -163,6 +189,7 @@ void TopBarWidget::setGridMode(bool grid)
 
 void TopBarWidget::setDrawerOpen(bool open)
 {
+    if (m_drawerOpen == open) return;
     m_drawerOpen = open;
     applyTheme();
 }
@@ -177,46 +204,36 @@ void TopBarWidget::applyTheme()
                               .arg(c.primarySoft.red()).arg(c.primarySoft.green())
                               .arg(c.primarySoft.blue()).arg(c.primarySoft.alpha());
 
-    m_titleLabel->setStyleSheet(QStringLiteral("color: %1;").arg(c.ink.name()));
-    m_badgeLabel->setStyleSheet(
-        QStringLiteral("background: %1; color: %2; border-radius: 10px; padding: 2px 9px; "
-                       "font-size: 12px; font-weight: 700;")
-            .arg(pSoft, c.primary.name()));
+    m_back->setIcon(Icons::icon(AppIcon::ChevronLeft, c.ink, 18));
+    m_forward->setIcon(Icons::icon(AppIcon::ChevronRight, c.ink, 18));
+    for (auto *button : {m_back, m_forward, m_darkBtn})
+        button->setStyleSheet(
+            QStringLiteral("QPushButton { border: none; border-radius: 10px; } "
+                           "QPushButton:hover { background: %1; } QPushButton:focus { border: 1px solid %2; }")
+                .arg(c.surfaceAlt.name(), c.primary.name()));
 
     m_viewBox->setStyleSheet(
-        QStringLiteral("background: %1; border: 1px solid %2; border-radius: 13px;").arg(c.surface.name(), bStr));
+        QStringLiteral("background: %1; border: 1px solid %2; border-radius: 10px;").arg(Wallpaper::tint(), bStr));
     m_listBtn->setIcon(Icons::icon(AppIcon::List, !m_gridMode ? c.primary : c.muted, 16));
     m_listBtn->setStyleSheet(
-        QStringLiteral("QPushButton { background: %1; border: none; border-radius: 9px; }")
+        QStringLiteral("QPushButton { background: %1; border: none; border-radius: 7px; } QPushButton:focus { border: 1px solid palette(text); }")
             .arg(!m_gridMode ? pSoft : QStringLiteral("transparent")));
     m_gridBtn->setIcon(Icons::icon(AppIcon::Grid, m_gridMode ? c.primary : c.muted, 16));
     m_gridBtn->setStyleSheet(
-        QStringLiteral("QPushButton { background: %1; border: none; border-radius: 9px; }")
+        QStringLiteral("QPushButton { background: %1; border: none; border-radius: 7px; } QPushButton:focus { border: 1px solid palette(text); }")
             .arg(m_gridMode ? pSoft : QStringLiteral("transparent")));
 
-    m_dotsBox->setStyleSheet(
-        QStringLiteral("background: %1; border: 1px solid %2; border-radius: 18px;").arg(c.surface.name(), bStr));
-
-    m_darkBtn->setIcon(Icons::icon(c.dark ? AppIcon::Sun : AppIcon::Moon, c.ink, 17));
-    m_darkBtn->setStyleSheet(
-        QStringLiteral("QPushButton { background: %1; border: 1px solid %2; border-radius: 19px; } "
-                       "QPushButton:hover { border-color: %3; }")
-            .arg(c.surface.name(), bStr, c.clash.name()));
-
-    if (m_drawerOpen) {
-        m_drawerBtn->setIcon(Icons::icon(AppIcon::Search, c.onClash, 15));
-        m_drawerBtn->setStyleSheet(
-            QStringLiteral("QPushButton { background: %1; color: %2; border: none; border-radius: 19px; "
-                           "padding: 0 16px; font-size: 13px; font-weight: 700; }")
-                .arg(c.clash.name(), c.onClash.name()));
-    } else {
-        m_drawerBtn->setIcon(Icons::icon(AppIcon::Search, c.ink, 15));
-        m_drawerBtn->setStyleSheet(
-            QStringLiteral("QPushButton { background: %1; color: %2; border: 1px solid %3; border-radius: 19px; "
-                           "padding: 0 16px; font-size: 13px; font-weight: 600; } "
-                           "QPushButton:hover { border-color: %4; color: %4; }")
-                .arg(c.surface.name(), c.ink.name(), bStr, c.primary.name()));
-    }
+    m_wallpaper->setIcon(Icons::icon(AppIcon::Sparkle, c.primary, 16));
+    m_darkBtn->setIcon(Icons::icon(c.dark ? AppIcon::Sun : AppIcon::Moon, c.ink, 18));
+    m_searchHint->setStyleSheet(
+        QStringLiteral("color: %1; font-size: 12px;").arg(c.muted.name()));
+    m_drawerBtn->setIcon(Icons::icon(AppIcon::Search, m_drawerOpen ? c.primary : c.muted, 16));
+    m_drawerBtn->setStyleSheet(
+        QStringLiteral("QPushButton { background: %1; color: %2; border: 1px solid %3; border-radius: 10px; "
+                       "padding: 0 14px; font-size: 13px; text-align: left; } "
+                       "QPushButton:hover, QPushButton:focus { border-color: %4; color: %4; }")
+            .arg(Wallpaper::tint(), m_drawerOpen ? c.primary.name() : c.muted.name(),
+                 m_drawerOpen ? c.primary.name() : bStr, c.primary.name()));
 
     for (auto *dot : m_dotsBox->findChildren<PaletteDotButton *>())
         dot->update();
@@ -227,7 +244,7 @@ void TopBarWidget::paintEvent(QPaintEvent *)
 {
     const ThemeColors &c = ThemeManager::instance().palette();
     QPainter p(this);
-    p.fillRect(rect(), c.canvas);
+    Wallpaper::glass(this, p, rect(), 0, -9);
     p.setPen(QPen(c.border, 1.0));
     p.drawLine(rect().bottomLeft(), rect().bottomRight());
 }

@@ -38,24 +38,24 @@ ThemeColors ThemeManager::colorsFor(ClashPalette id, bool dark)
         c.name = QStringLiteral("薄荷瓷白 × 珊瑚柿红");
         c.shortName = QStringLiteral("薄荷柿红");
         if (!dark) {
-            c.canvas = QColor("#F3FAF7");
+            c.canvas = QColor("#F5FAF8");
             c.surface = QColor("#FFFFFF");
-            c.surfaceAlt = QColor("#E6F4EE");
+            c.surfaceAlt = QColor("#E9F3EF");
             c.hover = QColor("#DCEEE7");
             c.border = QColor(19, 42, 46, 24);
-            c.ink = QColor("#132A2E");
+            c.ink = QColor("#142D29");
             c.muted = QColor("#527075");
-            c.primary = QColor("#0EA58A");
-            c.primarySoft = QColor(14, 165, 138, 34);
+            c.primary = QColor("#007962");
+            c.primarySoft = QColor(17, 173, 142, 30);
             c.onPrimary = QColor("#FFFFFF");
-            c.clash = QColor("#FF5A36");
-            c.clashSoft = QColor(255, 90, 54, 30);
-            c.onClash = QColor("#FFFFFF");
+            c.clash = QColor("#FF6045");
+            c.clashSoft = QColor(255, 96, 69, 30);
+            c.onClash = QColor("#2D1915");
             c.highlight = QColor("#F4C430");
             c.vinyl = QColor("#162E33");
         } else {
-            c.canvas = QColor("#0D1B1E");
-            c.surface = QColor("#15292E");
+            c.canvas = QColor("#101B1B");
+            c.surface = QColor("#182827");
             c.surfaceAlt = QColor("#1D373D");
             c.hover = QColor("#24434A");
             c.border = QColor(236, 247, 244, 28);
@@ -66,7 +66,7 @@ ThemeColors ThemeManager::colorsFor(ClashPalette id, bool dark)
             c.onPrimary = QColor("#08221E");
             c.clash = QColor("#FF6B4A");
             c.clashSoft = QColor(255, 107, 74, 42);
-            c.onClash = QColor("#FFFFFF");
+            c.onClash = QColor("#2D1915");
             c.highlight = QColor("#FACC15");
             c.vinyl = QColor("#091518");
         }
@@ -75,35 +75,35 @@ ThemeColors ThemeManager::colorsFor(ClashPalette id, bool dark)
         c.name = QStringLiteral("奶霜米白 × 群青青柠");
         c.shortName = QStringLiteral("群青青柠");
         if (!dark) {
-            c.canvas = QColor("#FAF8F0");
+            c.canvas = QColor("#F8F8F3");
             c.surface = QColor("#FFFFFF");
-            c.surfaceAlt = QColor("#EFF1E5");
-            c.hover = QColor("#E4E8D5");
+            c.surfaceAlt = QColor("#EDEFF8");
+            c.hover = QColor("#E2E6F7");
             c.border = QColor(20, 27, 52, 24);
-            c.ink = QColor("#141B34");
+            c.ink = QColor("#202746");
             c.muted = QColor("#555F7A");
-            c.primary = QColor("#2552E8");
-            c.primarySoft = QColor(37, 82, 232, 30);
+            c.primary = QColor("#354DD4");
+            c.primarySoft = QColor(53, 77, 212, 26);
             c.onPrimary = QColor("#FFFFFF");
-            c.clash = QColor("#9EC410");
+            c.clash = QColor("#C7EC52");
             c.clashSoft = QColor(191, 230, 34, 62);
-            c.onClash = QColor("#141B34");
+            c.onClash = QColor("#202746");
             c.highlight = QColor("#FF5E84");
             c.vinyl = QColor("#182040");
         } else {
-            c.canvas = QColor("#101424");
+            c.canvas = QColor("#121522");
             c.surface = QColor("#192038");
             c.surfaceAlt = QColor("#232C4A");
             c.hover = QColor("#2C375B");
             c.border = QColor(242, 244, 255, 30);
             c.ink = QColor("#F2F4FF");
             c.muted = QColor("#9AA5C7");
-            c.primary = QColor("#5C82FF");
-            c.primarySoft = QColor(92, 130, 255, 44);
+            c.primary = QColor("#89A4FF");
+            c.primarySoft = QColor(137, 164, 255, 36);
             c.onPrimary = QColor("#0B1126");
             c.clash = QColor("#D4F542");
             c.clashSoft = QColor(212, 245, 66, 44);
-            c.onClash = QColor("#101424");
+            c.onClash = QColor("#121522");
             c.highlight = QColor("#FF7A99");
             c.vinyl = QColor("#0D1224");
         }
@@ -112,23 +112,23 @@ ThemeColors ThemeManager::colorsFor(ClashPalette id, bool dark)
         c.name = QStringLiteral("海盐冰蓝 × 蜜桃杏橙");
         c.shortName = QStringLiteral("海盐蜜桃");
         if (!dark) {
-            c.canvas = QColor("#F2F7FB");
+            c.canvas = QColor("#F3F8FB");
             c.surface = QColor("#FFFFFF");
             c.surfaceAlt = QColor("#E4EFF7");
             c.hover = QColor("#D8E7F2");
             c.border = QColor(23, 34, 51, 24);
-            c.ink = QColor("#172233");
+            c.ink = QColor("#192F42");
             c.muted = QColor("#536880");
-            c.primary = QColor("#0284C7");
-            c.primarySoft = QColor(2, 132, 199, 32);
+            c.primary = QColor("#086CA2");
+            c.primarySoft = QColor(41, 136, 191, 28);
             c.onPrimary = QColor("#FFFFFF");
-            c.clash = QColor("#FF6E40");
-            c.clashSoft = QColor(255, 110, 64, 34);
-            c.onClash = QColor("#FFFFFF");
+            c.clash = QColor("#FF986B");
+            c.clashSoft = QColor(255, 152, 107, 34);
+            c.onClash = QColor("#2D1915");
             c.highlight = QColor("#10B981");
             c.vinyl = QColor("#162436");
         } else {
-            c.canvas = QColor("#0F1824");
+            c.canvas = QColor("#111A25");
             c.surface = QColor("#172436");
             c.surfaceAlt = QColor("#21324A");
             c.hover = QColor("#2A3F5B");
@@ -140,7 +140,7 @@ ThemeColors ThemeManager::colorsFor(ClashPalette id, bool dark)
             c.onPrimary = QColor("#091E2E");
             c.clash = QColor("#FF865E");
             c.clashSoft = QColor(255, 134, 94, 42);
-            c.onClash = QColor("#0F1824");
+            c.onClash = QColor("#111A25");
             c.highlight = QColor("#34D399");
             c.vinyl = QColor("#0A121D");
         }
@@ -216,8 +216,7 @@ QString ThemeManager::buildStylesheet() const
 
     return QStringLiteral(R"(
         * {
-            font-family: "Outfit", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
-            outline: none;
+            font-family: "Outfit", "Segoe UI", "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", sans-serif;
         }
         QWidget {
             color: %1;
@@ -226,6 +225,7 @@ QString ThemeManager::buildStylesheet() const
         QMainWindow, QDialog {
             background-color: %2;
         }
+        QPushButton:focus { border: 1px solid %6; }
         QScrollArea {
             border: none;
             background: transparent;
@@ -252,7 +252,7 @@ QString ThemeManager::buildStylesheet() const
         QLineEdit, QTextEdit {
             background-color: %5;
             border: 1px solid %3;
-            border-radius: 14px;
+            border-radius: 10px;
             padding: 8px 12px;
             color: %1;
             font-size: 13px;
@@ -260,12 +260,12 @@ QString ThemeManager::buildStylesheet() const
             selection-color: %7;
         }
         QLineEdit:focus, QTextEdit:focus {
-            border: 1.5px solid %6;
+            border: 1px solid %6;
         }
         QMenu {
             background-color: %8;
             border: 1px solid %3;
-            border-radius: 14px;
+            border-radius: 10px;
             padding: 6px;
         }
         QMenu::item {
@@ -290,7 +290,7 @@ QString ThemeManager::buildStylesheet() const
             background-color: %6;
             color: %7;
             border: none;
-            border-radius: 14px;
+            border-radius: 10px;
             padding: 9px 18px;
             font-size: 13px;
             font-weight: 700;
@@ -306,7 +306,7 @@ QString ThemeManager::buildStylesheet() const
             background-color: %11;
             color: %12;
             border: none;
-            border-radius: 14px;
+            border-radius: 10px;
             padding: 8px 15px;
             font-size: 12px;
             font-weight: 700;
@@ -315,10 +315,10 @@ QString ThemeManager::buildStylesheet() const
             background-color: %13;
         }
         QPushButton#secondaryBtn {
-            background-color: %8;
+            background-color: %16;
             color: %1;
             border: 1px solid %3;
-            border-radius: 14px;
+            border-radius: 10px;
             padding: 8px 14px;
             font-size: 13px;
             font-weight: 600;
@@ -330,7 +330,7 @@ QString ThemeManager::buildStylesheet() const
             background-color: %9;
             color: %6;
             border: none;
-            border-radius: 14px;
+            border-radius: 10px;
             padding: 9px 14px;
             font-size: 13px;
             font-weight: 700;
@@ -373,7 +373,8 @@ QString ThemeManager::buildStylesheet() const
              c.onClash.name(),                // %12
              c.clash.lighter(108).name(),     // %13
              c.hover.name(),                  // %14
-             clashSoftRgba);                  // %15
+             clashSoftRgba,
+             QStringLiteral("rgba(%1,%2,%3,165)").arg(c.surface.red()).arg(c.surface.green()).arg(c.surface.blue()));                  // %15
 }
 
 QColor ThemeManager::extractAccentColor(const QImage &image)

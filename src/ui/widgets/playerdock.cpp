@@ -1,3 +1,4 @@
+#include "ui/theme/wallpaper.h"
 #include "playerdock.h"
 
 #include <QHBoxLayout>
@@ -284,6 +285,5 @@ void PlayerDockWidget::paintEvent(QPaintEvent *)
 
     const QRectF r = QRectF(rect()).adjusted(1.0, 1.0, -1.0, -1.0);
     p.setPen(QPen(c.border, 1.0));
-    p.setBrush(c.surface);
-    p.drawRoundedRect(r, 20.0, 20.0);
+    Wallpaper::glass(this, p, r, 20, 15);
 }

@@ -1,3 +1,4 @@
+#include "ui/theme/wallpaper.h"
 #include "sidebar.h"
 
 #include <QHBoxLayout>
@@ -43,15 +44,16 @@ SidebarWidget::SidebarWidget(LocalLibraryManager *library,
     , m_library(library)
     , m_playlists(playlists)
 {
-    setFixedWidth(232);
+    setFixedWidth(204);
 
     auto *root = new QVBoxLayout(this);
-    root->setContentsMargins(16, 20, 16, 16);
+    root->setContentsMargins(12, 16, 12, 16);
     root->setSpacing(6);
 
     // 品牌区
     auto *brandRow = new QHBoxLayout();
-    brandRow->setSpacing(11);
+    brandRow->setContentsMargins(6, 0, 6, 0);
+    brandRow->setSpacing(10);
     m_brandLogo = new BrandMarkWidget(this);
     brandRow->addWidget(m_brandLogo);
     auto *bt = new QVBoxLayout();
@@ -64,7 +66,7 @@ SidebarWidget::SidebarWidget(LocalLibraryManager *library,
     m_brandSub = new QLabel(QStringLiteral("乐乐声场"), this);
     bt->addWidget(m_brandTitle);
     bt->addWidget(m_brandSub);
-    brandRow->addLayout(bt, 1);
+    brandRow->addLayout(bt);
     root->addLayout(brandRow);
     root->addSpacing(14);
 
@@ -84,6 +86,7 @@ SidebarWidget::SidebarWidget(LocalLibraryManager *library,
     auto *uh = new QHBoxLayout();
     m_userHeader = new QLabel(QStringLiteral("我的歌单"), this);
     m_userCount = new QLabel(QStringLiteral("0"), this);
+    uh->setContentsMargins(10, 0, 10, 0);
     uh->addWidget(m_userHeader);
     uh->addStretch();
     uh->addWidget(m_userCount);
@@ -121,11 +124,28 @@ SidebarWidget::SidebarWidget(LocalLibraryManager *library,
         refreshPlaylists();
     });
 
+    for (auto *btn : {m_newPlBtn, m_importBtn}) {
+        btn->setToolTip(btn->text().trimmed());
+        btn->setAccessibleName(btn->toolTip());
+    }
     applyTheme();
+}
+
+void SidebarWidget::setCompact(bool compact)
+{
+    if (compact == m_compact) return;
+    m_compact = compact;
+    setFixedWidth(compact ? 76 : 204);
+    for (auto *label : {m_brandTitle, m_brandSub, m_userHeader, m_userCount})
+        label->setVisible(!compact);
+    for (auto *btn : {m_newPlBtn, m_importBtn})
+        btn->setText(compact ? QString() : QStringLiteral("  ") + btn->toolTip());
+    refreshPlaylists();
 }
 
 void SidebarWidget::setActiveRoute(const QString &route)
 {
+    if (m_activeRoute == route) return;
     m_activeRoute = route;
     refreshPlaylists();
 }
@@ -145,10 +165,15 @@ QPushButton *SidebarWidget::makeNavBtn(const QString &route,
     auto *btn = new QPushButton();
     btn->setCursor(Qt::PointingHandCursor);
     btn->setFixedHeight(40);
+    btn->setAccessibleName(label);
+    btn->setToolTip(label);
+    btn->setCheckable(true);
+    btn->setChecked(active);
+    btn->setAutoExclusive(true);
     btn->setStyleSheet(
-        QStringLiteral("QPushButton { background: %1; color: %2; border: none; border-radius: 13px; "
+        QStringLiteral("QPushButton { background: %1; color: %2; border: none; border-radius: 10px; "
                        "text-align: left; padding: 0 12px; font-size: 13px; font-weight: %3; } "
-                       "QPushButton:hover { background: %4; color: %5; }")
+                       "QPushButton:hover { background: %4; color: %5; } QPushButton:focus { border: 1px solid %5; }")
             .arg(active ? QStringLiteral("rgba(%1,%2,%3,%4)")
                               .arg(c.primarySoft.red()).arg(c.primarySoft.green())
                               .arg(c.primarySoft.blue()).arg(c.primarySoft.alpha())
@@ -165,6 +190,7 @@ QPushButton *SidebarWidget::makeNavBtn(const QString &route,
     h->setContentsMargins(10, 0, 10, 0);
     h->setSpacing(10);
 
+    if (m_compact) h->addStretch();
     if (isLibrary || isDiscover || isHeart || isClock) {
         auto *ic = new QLabel(btn);
         AppIcon icType = AppIcon::Library;
@@ -172,22 +198,32 @@ QPushButton *SidebarWidget::makeNavBtn(const QString &route,
         if (isDiscover) icType = AppIcon::Discover;
         else if (isHeart) { icType = AppIcon::Heart; icCol = c.clash; }
         else if (isClock) icType = AppIcon::Clock;
-        ic->setPixmap(Icons::pixmap(icType, icCol, 17));
+        ic->setPixmap(Icons::pixmap(icType, icCol, 19));
         ic->setAttribute(Qt::WA_TransparentForMouseEvents);
         h->addWidget(ic);
     } else {
         auto *dot = new QLabel(btn);
-        dot->setFixedSize(12, 12);
-        dot->setStyleSheet(QStringLiteral("background: %1; border-radius: 4px;").arg(dotColor.name()));
+        dot->setFixedSize(10, 10);
+        dot->setStyleSheet(QStringLiteral("background: %1; border-radius: 5px;").arg(dotColor.name()));
         dot->setAttribute(Qt::WA_TransparentForMouseEvents);
         h->addWidget(dot);
     }
 
-    auto *text = new QLabel(label, btn);
-    text->setStyleSheet(QStringLiteral("color: %1; font-size: 13px; font-weight: %2; background: transparent;")
+    connect(btn, &QPushButton::clicked, this, [this, route]() { emit routeSelected(route); });
+    if (m_compact) {
+        h->addStretch();
+        return btn;
+    }
+
+    auto *text = new QLabel(btn);
+    text->setTextFormat(Qt::PlainText);
+    text->setStyleSheet(QStringLiteral("color: %1; font-size: 14px; font-weight: %2; background: transparent;")
                             .arg(active ? c.primary.name() : c.ink.name(),
                                  active ? QStringLiteral("700") : QStringLiteral("500")));
     text->setAttribute(Qt::WA_TransparentForMouseEvents);
+    text->ensurePolished();
+    const int countWidth = countText.isEmpty() ? 0 : btn->fontMetrics().horizontalAdvance(countText) + 12;
+    text->setText(text->fontMetrics().elidedText(label, Qt::ElideRight, 118 - countWidth));
     h->addWidget(text, 1);
 
     if (!countText.isEmpty()) {
@@ -196,17 +232,7 @@ QPushButton *SidebarWidget::makeNavBtn(const QString &route,
                                .arg(c.muted.name()));
         cnt->setAttribute(Qt::WA_TransparentForMouseEvents);
         h->addWidget(cnt);
-    } else if (isDiscover) {
-        auto *dot = new QLabel(btn);
-        dot->setFixedSize(7, 7);
-        dot->setStyleSheet(QStringLiteral("background: %1; border-radius: 3px;").arg(c.clash.name()));
-        dot->setAttribute(Qt::WA_TransparentForMouseEvents);
-        h->addWidget(dot);
     }
-
-    connect(btn, &QPushButton::clicked, this, [this, route]() {
-        emit routeSelected(route);
-    });
     return btn;
 }
 
@@ -216,8 +242,7 @@ void SidebarWidget::refreshPlaylists()
         QLayoutItem *it = m_sysNavLayout->takeAt(0);
         if (QWidget *w = it->widget()) {
             w->hide();
-            w->setParent(nullptr);
-            delete w;
+            w->deleteLater();
         }
         delete it;
     }
@@ -225,8 +250,7 @@ void SidebarWidget::refreshPlaylists()
         QLayoutItem *it = m_userNavLayout->takeAt(0);
         if (QWidget *w = it->widget()) {
             w->hide();
-            w->setParent(nullptr);
-            delete w;
+            w->deleteLater();
         }
         delete it;
     }
@@ -251,8 +275,8 @@ void SidebarWidget::refreshPlaylists()
 
     const QVector<Playlist> userPls = m_playlists->userPlaylists();
     m_userCount->setText(QString::number(userPls.size()));
-    if (userPls.isEmpty()) {
-        auto *tip = new QLabel(QStringLiteral("点击下方新建专属撞色歌单"));
+    if (userPls.isEmpty() && !m_compact) {
+        auto *tip = new QLabel(QStringLiteral("还没有自建歌单"));
         tip->setWordWrap(true);
         tip->setStyleSheet(QStringLiteral("color: %1; font-size: 11px; padding: 8px;").arg(c.muted.name()));
         m_userNavLayout->addWidget(tip);
@@ -278,7 +302,7 @@ void SidebarWidget::applyTheme()
     m_userHeader->setStyleSheet(QStringLiteral("color: %1; font-size: 12px; font-weight: 700;").arg(c.muted.name()));
     m_userCount->setStyleSheet(QStringLiteral("color: %1; font-size: 11px; font-weight: 600;").arg(c.muted.name()));
     m_newPlBtn->setIcon(Icons::icon(AppIcon::Plus, c.primary, 15));
-    m_importBtn->setIcon(Icons::icon(AppIcon::Folder, c.clash, 15));
+    m_importBtn->setIcon(Icons::icon(AppIcon::Folder, c.muted, 15));
     if (QWidget *div = findChild<QWidget *>(QStringLiteral("sidebarDivider"))) {
         div->setStyleSheet(QStringLiteral("background: rgba(%1,%2,%3,%4);")
                                .arg(c.border.red()).arg(c.border.green())
@@ -293,7 +317,7 @@ void SidebarWidget::paintEvent(QPaintEvent *)
 {
     const ThemeColors &c = ThemeManager::instance().palette();
     QPainter p(this);
-    p.fillRect(rect(), c.surface);
+    Wallpaper::glass(this, p, rect(), 0, 4);
     p.setPen(QPen(c.border, 1.0));
     p.drawLine(rect().topRight(), rect().bottomRight());
 }

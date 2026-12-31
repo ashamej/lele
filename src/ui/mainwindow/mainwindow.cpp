@@ -1,7 +1,11 @@
+#include "ui/theme/wallpaper.h"
 #include "mainwindow.h"
 
 #include <QApplication>
 #include <QColor>
+#include <QComboBox>
+#include <QCheckBox>
+#include <QSlider>
 #include <QDialog>
 #include <QDir>
 #include <QEasingCurve>
@@ -52,7 +56,10 @@ MainWindow::MainWindow(QWidget *parent)
     m_covers = new CoverCache(m_nam, this);
 
     // 底层主布局：左侧导航 + 中央工作台
-    auto *central = new QWidget(this);
+    auto *central = new Wallpaper(this);
+    connect(m_controller, &PlaybackController::playbackStateChanged, central, &Wallpaper::setPlaying);
+    connect(m_controller, &PlaybackController::currentCoverChanged, central,
+            [central](const QImage &, const QColor &color) { central->setAccent(color); });
     auto *root = new QHBoxLayout(central);
     root->setContentsMargins(0, 0, 0, 0);
     root->setSpacing(0);
@@ -67,6 +74,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     m_topBar = new TopBarWidget(m_centerHost);
     cl->addWidget(m_topBar);
+    connect(m_topBar, &TopBarWidget::appearanceRequested, central, &Wallpaper::configure);
 
     m_pages = new QStackedWidget(m_centerHost);
     m_libraryPage = new LibraryPage(m_library, m_playlists, m_controller, m_covers, m_pages);
@@ -81,7 +89,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     // 浮动层：右侧可滑动搜索抽屉（含双态滑块）
     m_drawer = new SearchSlideDrawer(m_library, m_playlists, m_controller, m_covers, central);
-    m_drawer->setOpen(true, false);
+    m_drawer->setOpen(false, false);
 
     // 浮动层：沉浸式黑胶歌词与队列
     m_nowPlaying = new NowPlayingOverlay(m_controller, m_playlists, m_covers, central);
@@ -89,6 +97,8 @@ MainWindow::MainWindow(QWidget *parent)
 
     // 浮动层：底部悬浮圆角播放控制栏（始终位于沉浸层与主工作台上方）
     m_dock = new PlayerDockWidget(m_controller, m_playlists, m_covers, central);
+
+    cl->setContentsMargins(0, 0, 0, m_dock->height() + 24);
 
     // 顶层：由点到面圆形波纹主题切换遮罩层
     m_ripple = new RippleTransitionOverlay(this);
@@ -114,6 +124,16 @@ MainWindow::MainWindow(QWidget *parent)
     connect(m_sidebar, &SidebarWidget::newPlaylistRequested, this, [this]() { openPlaylistDialog(); });
     connect(m_sidebar, &SidebarWidget::importFolderRequested, this, &MainWindow::importFolder);
 
+    connect(m_topBar, &TopBarWidget::backRequested, this, [this]() {
+        if (m_backHistory.isEmpty()) return;
+        m_forwardHistory.append(m_currentRoute);
+        showRoute(m_backHistory.takeLast());
+    });
+    connect(m_topBar, &TopBarWidget::forwardRequested, this, [this]() {
+        if (m_forwardHistory.isEmpty()) return;
+        m_backHistory.append(m_currentRoute);
+        showRoute(m_forwardHistory.takeLast());
+    });
     connect(m_topBar, &TopBarWidget::viewModeChanged, m_libraryPage, &LibraryPage::setGridMode);
     connect(m_topBar, &TopBarWidget::paletteSwitchRequested, this, [this](ClashPalette id, const QPoint &origin) {
         switchThemeWithRipple(false, id, origin);
@@ -141,7 +161,13 @@ MainWindow::MainWindow(QWidget *parent)
     });
 
     connect(m_playlistPage, &PlaylistPage::editPlaylistRequested, this, &MainWindow::openPlaylistDialog);
-    connect(m_playlistPage, &PlaylistPage::playlistDeleted, this, [this]() { navigateTo(QStringLiteral("library")); });
+    connect(m_playlistPage, &PlaylistPage::playlistDeleted, this, [this]() {
+        m_backHistory.removeAll(m_currentRoute);
+        m_forwardHistory.clear();
+        if (!m_backHistory.isEmpty() && m_backHistory.last() == QLatin1String("library"))
+            m_backHistory.removeLast();
+        showRoute(QStringLiteral("library"));
+    });
 
     connect(m_dock, &PlayerDockWidget::openNowPlayingRequested, this, [this]() {
         m_nowPlaying->setActiveTab(0);
@@ -161,17 +187,6 @@ MainWindow::MainWindow(QWidget *parent)
     });
 
     connect(m_controller, &PlaybackController::statusMessage, this, &MainWindow::showToast);
-    connect(m_library, &LocalLibraryManager::libraryChanged, this, [this]() {
-        if (m_currentRoute == QLatin1String("library"))
-            m_topBar->setTitle(QStringLiteral("本地曲库"), m_library->tracks().size());
-    });
-    connect(m_playlists, &PlaylistManager::playlistContentChanged, this, [this](const QString &id) {
-        if (m_currentRoute == QStringLiteral("playlist:") + id) {
-            if (const Playlist *pl = m_playlists->findPlaylist(id))
-                m_topBar->setTitle(pl->name, pl->tracks.size());
-        }
-    });
-
     setupShortcuts();
     applyThemeAll();
     navigateTo(QStringLiteral("library"));
@@ -181,13 +196,29 @@ MainWindow::MainWindow(QWidget *parent)
 void MainWindow::setupShortcuts()
 {
     auto *scSpace = new QShortcut(QKeySequence(Qt::Key_Space), this);
-    connect(scSpace, &QShortcut::activated, m_controller, &PlaybackController::togglePlayPause);
+    connect(scSpace, &QShortcut::activated, this, [this]() {
+        if (auto *dot = qobject_cast<PaletteDotButton *>(QApplication::focusWidget()))
+            switchThemeWithRipple(false, dot->paletteId(), dot->mapToGlobal(dot->rect().center()));
+        else
+            m_controller->togglePlayPause();
+    });
 
     auto *scK = new QShortcut(QKeySequence(QStringLiteral("Ctrl+K")), this);
-    connect(scK, &QShortcut::activated, m_drawer, &SearchSlideDrawer::toggleOpen);
+    connect(scK, &QShortcut::activated, this, [this]() {
+        if (!m_npOpen) m_drawer->setOpen(!m_drawer->isOpen(), false);
+    });
 
     auto *scF = new QShortcut(QKeySequence(QStringLiteral("Ctrl+F")), this);
-    connect(scF, &QShortcut::activated, m_drawer, [this]() { m_drawer->setOpen(true, true); });
+    connect(scF, &QShortcut::activated, this, [this]() {
+        if (m_npOpen) return;
+        m_drawer->setOpen(true, false);
+        m_drawer->focusSearch();
+    });
+    auto *escape = new QShortcut(QKeySequence(Qt::Key_Escape), this);
+    connect(escape, &QShortcut::activated, this, [this]() {
+        if (m_npOpen) setNowPlayingOpen(false);
+        else if (m_drawer->isOpen()) m_drawer->setOpen(false, false);
+    });
 
     auto *scLeft = new QShortcut(QKeySequence(Qt::Key_Left), this);
     connect(scLeft, &QShortcut::activated, m_controller, [this]() { m_controller->seekRelative(-5000); });
@@ -197,11 +228,17 @@ void MainWindow::setupShortcuts()
     connect(scPrev, &QShortcut::activated, m_controller, &PlaybackController::previous);
     auto *scNext = new QShortcut(QKeySequence(QStringLiteral("Ctrl+Right")), this);
     connect(scNext, &QShortcut::activated, m_controller, &PlaybackController::next);
+    connect(qApp, &QApplication::focusChanged, this, [=](QWidget *, QWidget *now) {
+        const bool editing = qobject_cast<QLineEdit *>(now) || qobject_cast<QTextEdit *>(now);
+        for (auto *key : {scSpace, scLeft, scRight, scPrev, scNext})
+            key->setEnabled(!editing);
+    });
 }
 
 void MainWindow::resizeEvent(QResizeEvent *event)
 {
     QMainWindow::resizeEvent(event);
+    m_sidebar->setCompact(width() < 1120);
     layoutFloatingLayers();
 }
 
@@ -212,11 +249,11 @@ void MainWindow::layoutFloatingLayers()
     const QSize sz = centralWidget()->size();
     const int visDrawer = m_drawer->visibleWidth();
 
-    // 中央工作台为右侧抽屉滑块让出空间，保证表格右侧红心与操作按钮不被遮挡
-    m_centerHost->setContentsMargins(0, 0, qMax(SearchSlideDrawer::kGripWidth, visDrawer), 0);
-
-    // 抽屉锚定右侧边缘
-    m_drawer->setGeometry(sz.width() - visDrawer, 0, SearchSlideDrawer::kTotalWidth, sz.height());
+    // 抽屉覆盖内容区，展开时保持歌曲列、顶栏和播放控件的位置。
+    m_centerHost->setContentsMargins(0, 0, SearchSlideDrawer::kGripWidth, 0);
+    const int top = m_topBar->height();
+    m_drawer->setGeometry(sz.width() - visDrawer, top, SearchSlideDrawer::kTotalWidth,
+                          sz.height() - top - m_dock->height() - 24);
     m_drawer->raise();
 
     // 沉浸式歌词浮层
@@ -228,7 +265,7 @@ void MainWindow::layoutFloatingLayers()
 
     // 底部悬浮播放栏
     const int dockLeft = m_npProgress > 0.4 ? 28 : m_sidebar->width() + 20;
-    const int dockRight = m_npProgress > 0.4 ? 28 : visDrawer + 20;
+    const int dockRight = m_npProgress > 0.4 ? 28 : SearchSlideDrawer::kGripWidth + 20;
     const int dockW = qMax(480, qMin(1080, sz.width() - dockLeft - dockRight));
     const int dockX = dockLeft + (qMax(0, sz.width() - dockLeft - dockRight - dockW)) / 2;
     m_dock->setGeometry(dockX, sz.height() - m_dock->height() - 16, dockW, m_dock->height());
@@ -247,6 +284,17 @@ void MainWindow::layoutFloatingLayers()
 
 void MainWindow::navigateTo(const QString &route)
 {
+    if (route != m_currentRoute) {
+        m_backHistory.append(m_currentRoute);
+        m_forwardHistory.clear();
+    }
+    showRoute(route);
+}
+
+void MainWindow::showRoute(const QString &route)
+{
+    m_topBar->setHistoryEnabled(!m_backHistory.isEmpty(), !m_forwardHistory.isEmpty());
+    if (m_drawer->isOpen()) m_drawer->setOpen(false, false);
     m_currentRoute = route;
     m_sidebar->setActiveRoute(route);
     if (m_npOpen)
@@ -254,19 +302,15 @@ void MainWindow::navigateTo(const QString &route)
 
     if (route == QLatin1String("library")) {
         m_pages->setCurrentWidget(m_libraryPage);
-        m_topBar->setTitle(QStringLiteral("本地曲库"), m_library->tracks().size());
         m_topBar->setShowViewToggle(true);
     } else if (route == QLatin1String("discover")) {
         m_pages->setCurrentWidget(m_discoverPage);
-        m_topBar->setTitle(QStringLiteral("在线发现"), -1);
         m_topBar->setShowViewToggle(false);
     } else if (route.startsWith(QLatin1String("playlist:"))) {
         const QString pid = route.mid(9);
         m_playlistPage->setPlaylistId(pid);
         m_pages->setCurrentWidget(m_playlistPage);
         m_topBar->setShowViewToggle(false);
-        if (const Playlist *pl = m_playlists->findPlaylist(pid))
-            m_topBar->setTitle(pl->name, pl->tracks.size());
     }
 }
 
@@ -292,6 +336,7 @@ void MainWindow::switchThemeWithRipple(bool toggleDark, ClashPalette targetPalet
 void MainWindow::applyThemeAll()
 {
     qApp->setStyleSheet(ThemeManager::instance().buildStylesheet());
+    static_cast<Wallpaper *>(centralWidget())->refresh();
     m_sidebar->applyTheme();
     m_topBar->applyTheme();
     m_drawer->applyTheme();
@@ -477,8 +522,9 @@ void MainWindow::runUiVerification(const QString &outDir)
     };
 
     m_library->setDemoTracks(demoLocal);
-    m_playlists->toggleFavorite(demoLocal[0]);
-    m_playlists->toggleFavorite(demoLocal[2]);
+    for (int i : {0, 2})
+        if (!m_playlists->isFavorite(demoLocal[i].id))
+            m_playlists->toggleFavorite(demoLocal[i]);
     m_drawer->setDemoOnlineResults(demoOnline, QStringLiteral("City Pop"));
     m_controller->setDemoState(demoLocal[0], QImage(), ThemeManager::instance().palette().primary, demoLyrics, 108000, 269000);
 
@@ -490,6 +536,44 @@ void MainWindow::runUiVerification(const QString &outDir)
         QApplication::processEvents();
         QApplication::processEvents();
     };
+
+    ThemeManager::instance().setPalette(ClashPalette::MintPersimmon, false);
+    ThemeManager::instance().setDark(false, false);
+    applyThemeAll();
+    settle();
+    grab().save(outDir + QStringLiteral("/00_studio.png"));
+    navigateTo(QStringLiteral("discover"));
+    m_topBar->backRequested();
+    m_topBar->forwardRequested();
+    m_topBar->backRequested();
+    // Exercise the actual appearance controls without saving demo preferences.
+    auto *wallpaper = static_cast<Wallpaper *>(centralWidget());
+    QTimer::singleShot(240, this, [this, outDir]() {
+        auto *dialog = findChild<QDialog *>("appearanceDialog");
+        if (!dialog) return;
+        dialog->grab().save(outDir + QStringLiteral("/06_settings.png"));
+        dialog->findChild<QComboBox *>()->setCurrentIndex(1);
+        dialog->findChild<QCheckBox *>("economy")->setChecked(true);
+        grab().save(outDir + QStringLiteral("/07_meadow.png"));
+        QTimer::singleShot(450, dialog, [this, dialog, outDir]() {
+            grab().save(outDir + QStringLiteral("/08_meadow_moving.png"));
+            dialog->findChild<QSlider *>("motionSpeed")->setValue(0);
+            grab().save(outDir + QStringLiteral("/09_frozen.png"));
+            QTimer::singleShot(200, dialog, [this, dialog, outDir]() {
+                grab().save(outDir + QStringLiteral("/10_still.png"));
+                dialog->reject();
+            });
+        });
+    });
+    wallpaper->configure();
+    grab().save(outDir + QStringLiteral("/11_restored.png"));
+    resize(1000, 640);
+    settle();
+    grab().save(outDir + QStringLiteral("/00_compact.png"));
+    m_drawer->setOpen(true, false);
+    settle();
+    grab().save(outDir + QStringLiteral("/00_compact_search.png"));
+    resize(1360, 860);
 
     // 1. 薄荷柿红浅色 + 右侧抽屉展开（在线模式）
     ThemeManager::instance().setPalette(ClashPalette::MintPersimmon, false);
